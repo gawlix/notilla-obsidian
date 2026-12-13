@@ -1,0 +1,24 @@
+{
+  "name": "notilla-obsidian",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "install-test": "node esbuild.config.mjs --production && node scripts/install.mjs",
+    "install-dev": "node esbuild.config.mjs && node scripts/install.mjs",
+    "einbauen": "node scripts/install-vault.mjs"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.1"
+  },
+  "version": "1.0.0"
+}

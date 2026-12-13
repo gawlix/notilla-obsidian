@@ -1,0 +1,9 @@
+{
+  "id": "notilla",
+  "name": "Notilla",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.0",
+  "description": "Stichworte, Literatur, Projekte und Aufgaben, Inbox, Anhänge und eine Seitenleiste im Stil von Notilla.",
+  "author": "Oscar Gawlik",
+  "isDesktopOnly": false
+}

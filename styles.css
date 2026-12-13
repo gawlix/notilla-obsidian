@@ -1,0 +1,1874 @@
+/* Notilla für Obsidian */
+
+/* ---------- Stichwortseite ---------- */
+.notilla-overview {
+  --notilla-band: #1f2023;
+  --notilla-band-text: #ffffff;
+  --notilla-band-muted: #c9cbd1;
+  padding: 0 !important;
+}
+.notilla-band {
+  background: #222327;
+  color: var(--notilla-band-text);
+}
+.notilla-band-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 40px 48px 12px;
+}
+.notilla-band-title {
+  margin: 0;
+  font-size: 2.6em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--notilla-band-text);
+}
+.notilla-band-count { margin-top: 6px; color: var(--notilla-band-muted); font-size: var(--font-ui-medium); }
+
+/* Suchleiste: mittig, groß, bleibt beim Scrollen oben stehen */
+.notilla-searchbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding: 12px 48px 20px;
+  background: #222327;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+.notilla-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(680px, 100%);
+}
+.notilla-search-icon {
+  position: absolute;
+  left: 18px;
+  display: flex;
+  color: var(--notilla-band-muted);
+  pointer-events: none;
+}
+.notilla-search-icon svg { width: 20px; height: 20px; }
+.notilla-search input[type='search'] {
+  width: 100%;
+  height: 52px;
+  padding: 0 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--notilla-band-text);
+  font-size: 1.15em;
+}
+.notilla-search input[type='search']::placeholder { color: var(--notilla-band-muted); }
+.notilla-search input[type='search']::-webkit-search-cancel-button { display: none; }
+.notilla-search input[type='search']:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+.notilla-search-clear {
+  position: absolute;
+  right: 10px;
+  color: var(--notilla-band-muted) !important;
+}
+.notilla-search-clear.is-hidden { display: none; }
+
+.notilla-overview.is-narrow .notilla-band-inner { padding: 28px 20px 8px; }
+.notilla-overview.is-narrow .notilla-band-title { font-size: 2em; }
+.notilla-overview.is-narrow .notilla-searchbar { padding: 10px 16px 14px; }
+.notilla-overview.is-narrow .notilla-search input[type='search'] { height: 46px; }
+
+.notilla-overview-row { display: flex; align-items: flex-start; }
+.notilla-overview-body {
+  flex: 1;
+  min-width: 0;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 32px 48px 64px;
+}
+.notilla-overview.is-narrow .notilla-overview-body { padding: 20px 16px 48px; }
+
+.notilla-group { scroll-margin-top: 100px; }
+.notilla-group + .notilla-group { margin-top: 40px; }
+.notilla-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.notilla-group-letter { font-size: 1.9em; font-weight: 700; line-height: 1; color: var(--text-normal); }
+.notilla-group-count { color: var(--text-muted); font-size: var(--font-ui-medium); }
+
+.notilla-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--notilla-cols, 3), minmax(0, 1fr));
+  gap: 18px;
+}
+button.notilla-tile {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-primary);
+  cursor: pointer;
+  text-align: left;
+}
+button.notilla-tile:hover { background: var(--background-secondary); }
+button.notilla-tile:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.notilla-tile-top { display: flex; align-items: center; gap: 8px; }
+.notilla-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.notilla-tile-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 1.12em;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notilla-tile-count { flex: none; color: var(--text-muted); font-size: var(--font-ui-small); }
+.notilla-tile-notes { margin-top: 10px; flex: 1; }
+.notilla-tile-note {
+  position: relative;
+  padding-left: 16px;
+  line-height: 1.75;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notilla-tile-note::before { content: '·'; position: absolute; left: 2px; color: var(--text-muted); }
+.notilla-tile-last { margin-top: 10px; min-height: 1.2em; color: var(--text-muted); font-size: var(--font-ui-small); }
+
+.notilla-empty { padding: 48px 0; color: var(--text-muted); text-align: center; }
+
+.notilla-rail {
+  position: sticky;
+  top: 100px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 28px;
+  margin: 32px 8px 0 0;
+}
+button.notilla-rail-letter {
+  all: unset;
+  width: 22px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-normal);
+  cursor: pointer;
+}
+button.notilla-rail-letter:hover { color: var(--interactive-accent); }
+button.notilla-rail-letter:focus-visible { outline: 2px solid var(--interactive-accent); border-radius: 4px; }
+button.notilla-rail-letter:disabled { color: var(--text-faint); opacity: 0.5; cursor: default; }
+.notilla-overview.is-narrow .notilla-rail { display: none; }
+
+/* „Neues Stichwort anlegen“ steht rechts in der Suchleiste, wenn es das Eingetippte noch nicht gibt */
+button.notilla-search-create {
+  all: unset;
+  position: absolute;
+  right: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.notilla-search-create:hover { background: var(--interactive-accent-hover); }
+button.notilla-search-create:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+button.notilla-search-create.is-hidden { display: none; }
+.notilla-search-create-icon { display: flex; }
+.notilla-search-create-icon svg { width: 16px; height: 16px; }
+.notilla-search-create-key { opacity: 0.8; font-weight: 400; }
+.notilla-search.has-create input[type='search'] { padding-right: 300px; }
+.notilla-overview.is-narrow .notilla-search-create-label { display: none; }
+.notilla-overview.is-narrow .notilla-search.has-create input[type='search'] { padding-right: 120px; }
+
+/* ---------- Seite je Stichwort ---------- */
+.notilla-page { padding: 0 !important; }
+.notilla-page-band { padding-bottom: 32px; }
+button.notilla-back {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  color: var(--notilla-band-muted, #c9cbd1);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+button.notilla-back:hover { color: #ffffff; }
+button.notilla-back:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; border-radius: 4px; }
+.notilla-back-icon { display: flex; }
+.notilla-back-icon svg { width: 16px; height: 16px; }
+.notilla-page .notilla-band { color: #ffffff; }
+.notilla-page .notilla-band-count { color: #c9cbd1; }
+.notilla-page .notilla-band-title { color: #ffffff; }
+.notilla-page-titlerow { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.notilla-page-titles { min-width: 0; }
+.notilla-page-title { display: flex; align-items: center; gap: 14px; overflow-wrap: anywhere; }
+.notilla-dot-big { width: 14px; height: 14px; }
+button.notilla-add-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.notilla-add-icon { display: flex; }
+.notilla-add-icon svg { width: 16px; height: 16px; }
+
+.notilla-page-body { max-width: 1100px; margin: 0 auto; padding: 28px 48px 64px; }
+.notilla-page.is-narrow .notilla-page-body { padding: 20px 16px 48px; }
+.notilla-page.is-narrow .notilla-page-band { padding: 20px 20px 24px; }
+.notilla-page.is-narrow .notilla-page-titlerow { flex-direction: column; align-items: flex-start; }
+.notilla-page.is-narrow .notilla-band-title { font-size: 2em; }
+
+.notilla-section-label {
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.notilla-narrow { margin-bottom: 24px; }
+.notilla-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.notilla-chips.is-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+button.notilla-chip {
+  all: unset;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 16px;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+button.notilla-chip:hover { background: var(--background-secondary); }
+button.notilla-chip:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+button.notilla-chip.is-active { background: var(--interactive-accent); border-color: var(--interactive-accent); color: var(--text-on-accent); }
+.notilla-chip-count { color: var(--text-muted); }
+button.notilla-chip.is-active .notilla-chip-count { color: inherit; opacity: 0.85; }
+
+.notilla-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--background-modifier-border); }
+button.notilla-tab {
+  all: unset;
+  display: inline-flex;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+button.notilla-tab.is-active { color: var(--text-normal); border-bottom-color: var(--interactive-accent); }
+button.notilla-tab:focus-visible { outline: 2px solid var(--interactive-accent); border-radius: 4px; }
+.notilla-tab-count { color: var(--text-muted); font-weight: 400; }
+
+.notilla-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.notilla-toolbar-count { color: var(--text-muted); font-size: var(--font-ui-small); }
+.notilla-toolbar-tools { display: flex; align-items: center; gap: 10px; }
+.notilla-page-search { position: relative; display: flex; align-items: center; }
+.notilla-page-search-icon { position: absolute; left: 10px; display: flex; color: var(--text-muted); pointer-events: none; }
+.notilla-page-search-icon svg { width: 15px; height: 15px; }
+.notilla-page-search input[type='search'] { width: 220px; height: 34px; padding-left: 32px; border-radius: 8px; }
+.notilla-page.is-narrow .notilla-toolbar-tools { width: 100%; }
+.notilla-page.is-narrow .notilla-page-search { flex: 1; }
+.notilla-page.is-narrow .notilla-page-search input[type='search'] { width: 100%; }
+
+.notilla-pins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+.notilla-page.is-narrow .notilla-pins { grid-template-columns: 1fr; }
+button.notilla-pin {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-secondary);
+  cursor: pointer;
+}
+button.notilla-pin.is-first { border-color: var(--interactive-accent); }
+button.notilla-pin:hover { background: var(--background-modifier-hover); }
+button.notilla-pin:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.notilla-pin-label { color: var(--text-accent); font-size: var(--font-ui-smaller); font-weight: 700; letter-spacing: 0.08em; }
+.notilla-pin-title { font-weight: 700; font-size: 1.05em; color: var(--text-normal); }
+.notilla-pin-preview { color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; }
+
+.notilla-all-label { margin-top: 4px; }
+.notilla-rows { display: flex; flex-direction: column; border-top: 1px solid var(--background-modifier-border); }
+.notilla-row, button.notilla-row {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+}
+.notilla-row:hover { background: var(--background-secondary); }
+.notilla-row:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; border-radius: 6px; }
+.notilla-row-icon { display: flex; margin-top: 2px; color: var(--text-muted); }
+.notilla-row-icon svg { width: 18px; height: 18px; }
+.notilla-row-main { flex: 1; min-width: 0; }
+.notilla-row-title {
+  font-weight: 600;
+  color: var(--text-normal);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.notilla-row-preview { margin-top: 4px; color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; min-height: 1.5em; }
+.notilla-row-side { display: flex; align-items: center; gap: 8px; flex: none; color: var(--text-muted); font-size: var(--font-ui-small); }
+.notilla-row-go { display: flex; }
+.notilla-row-go svg { width: 15px; height: 15px; }
+.notilla-page.is-narrow .notilla-row-date { display: none; }
+
+.notilla-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+button.notilla-pill {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+button.notilla-pill:hover { background: var(--background-modifier-active-hover); }
+button.notilla-pill:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 1px; }
+.notilla-pill-arrow { display: flex; }
+.notilla-pill-arrow svg { width: 12px; height: 12px; }
+button.notilla-pill-go { padding: 4px 12px; font-size: var(--font-ui-small); }
+
+.notilla-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.notilla-related { margin-top: 40px; }
+.notilla-muted { color: var(--text-muted); }
+
+/* ---------- Untere Leiste ---------- */
+.workspace-leaf-content:has(> .notilla-bar) { display: flex; flex-direction: column; position: relative; }
+.workspace-leaf-content:has(> .notilla-bar) > .view-content { flex: 1 1 0; min-height: 0; height: auto; }
+.notilla-bar {
+  flex: none;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  font-size: var(--font-ui-small);
+}
+.notilla-bar.is-hidden { display: none; }
+/* Obsidians Statuszeile (Rückverweise, Wörter …) liegt unten rechts über dem Fenster: die Leiste rückt darüber */
+body:not(.is-mobile) .notilla-bar { margin-bottom: var(--notilla-statusbar, 0px); }
+/* iPhone: Obsidians schwebende Leiste liegt unten über dem Inhalt, die Leiste rückt darüber */
+/* Abstand zur schwebenden Leiste von Obsidian (iPhone): Obsidians eigener Wert, sonst die eigene Messung. */
+body.is-mobile { --notilla-bottom: max(var(--notilla-navbar, 0px), var(--view-bottom-spacing, 0px)); }
+body.is-mobile.is-floating-nav.is-hidden-nav { --notilla-bottom: max(0px, calc(var(--safe-area-inset-bottom, 0px) - var(--keyboard-height, 0px))); }
+body.is-mobile .notilla-bar { margin-bottom: var(--notilla-bottom, 0px); }
+.notilla-bar-row1 { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 14px; }
+.notilla-bar-row2 { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; border-top: 1px solid var(--background-modifier-border); }
+.notilla-bar-row2:empty { display: none; }
+body.notilla-keyboard-open .notilla-bar-row2 { display: none; }
+
+.notilla-krow { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.notilla-krow-icon { flex: none; color: var(--text-muted); }
+.notilla-krow-pills { flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; overflow: hidden; }
+.notilla-krow.is-expanded { flex-wrap: wrap; padding: 4px 0; }
+.notilla-krow.is-expanded .notilla-krow-pills { flex-wrap: wrap; overflow: visible; }
+.notilla-bpill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.notilla-bpill.is-hidden { display: none; }
+.notilla-bpill:hover { background: var(--background-modifier-active-hover); }
+.notilla-bpill.is-selected { outline: 2px solid var(--interactive-accent); }
+.notilla-bpill.is-tag { font-weight: 500; color: var(--text-muted); }
+button.notilla-bpill-x {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: -6px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+button.notilla-bpill-x svg { width: 14px; height: 14px; }
+button.notilla-bpill-x:hover { color: var(--text-normal); }
+button.notilla-krow-more {
+  all: unset;
+  flex: none;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+button.notilla-krow-more:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+button.notilla-krow-more.is-hidden { display: none; }
+.notilla-krow-field { position: relative; flex: 1 1 160px; min-width: 140px; }
+.notilla-krow-field input[type='text'] {
+  width: 100%;
+  height: 30px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+.notilla-krow-field input[type='text']:focus { box-shadow: none; }
+.notilla-krow-field input[type='text']:focus-visible { outline: 2px solid var(--interactive-accent); border-radius: 6px; }
+.notilla-krow-field input[type='text']:disabled { cursor: not-allowed; }
+
+.notilla-suggest {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  min-width: 280px;
+  max-width: 420px;
+  padding: 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-l);
+}
+.notilla-suggest.is-hidden { display: none; }
+.notilla-suggest-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.notilla-suggest-item.is-active { background: var(--background-modifier-hover); }
+.notilla-suggest-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-normal); }
+.notilla-suggest-count { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.notilla-suggest-icon { display: flex; color: var(--interactive-accent); }
+.notilla-suggest-icon svg { width: 14px; height: 14px; }
+
+.notilla-status { flex: none; display: flex; align-items: center; gap: 16px; color: var(--text-muted); white-space: nowrap; }
+.notilla-save { display: inline-flex; align-items: center; gap: 6px; }
+.notilla-save-icon { display: flex; }
+.notilla-save-icon svg { width: 14px; height: 14px; }
+.notilla-save.is-saving .notilla-save-icon svg { animation: notilla-spin 1s linear infinite; }
+.notilla-edited.is-hidden { display: none; }
+@keyframes notilla-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .notilla-save.is-saving .notilla-save-icon svg { animation: none; } }
+
+/* Zeile 2: Werkzeug-Reiter */
+button.notilla-tab-btn {
+  all: unset;
+  flex: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+button.notilla-tab-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+button.notilla-tab-btn:focus-visible { outline: 2px solid var(--interactive-accent); }
+button.notilla-tab-btn.is-active { background: var(--background-modifier-hover); color: var(--text-normal); font-weight: 600; }
+.notilla-tab-icon { display: flex; }
+.notilla-tab-icon svg { width: 16px; height: 16px; }
+.notilla-tab-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.notilla-tab-badge.is-hidden { display: none; }
+.notilla-tab-badge.is-dot { min-width: 8px; width: 8px; height: 8px; padding: 0; background: #EDBA29; }
+.notilla-bar-row2.mode-activeOnly button.notilla-tab-btn:not(.is-active) .notilla-tab-name,
+.notilla-bar-row2.mode-icons .notilla-tab-name,
+.notilla-bar-row2.mode-scroll .notilla-tab-name { display: none; }
+.notilla-bar-row2.mode-icons .notilla-tab-badge:not(.is-dot),
+.notilla-bar-row2.mode-scroll .notilla-tab-badge:not(.is-dot),
+.notilla-bar-row2.mode-activeOnly button.notilla-tab-btn:not(.is-active) .notilla-tab-badge:not(.is-dot) {
+  position: absolute; top: 0; right: 0; min-width: 14px; height: 14px; line-height: 14px; font-size: 9px; padding: 0 3px;
+}
+.notilla-bar-row2.mode-scroll { overflow-x: auto; scrollbar-width: none; }
+
+/* Werkzeug-Overlay: Rahmen über der Leiste schneidet ab, das Fenster gleitet darin */
+.notilla-drawer-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.notilla-drawer-wrap.is-open { pointer-events: auto; }
+.notilla-drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 14px 14px 0 0;
+  background: var(--background-primary);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.notilla-drawer.is-open { transform: none; visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+.notilla-drawer.is-dragging { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .notilla-drawer { transform: none; opacity: 0; transition: opacity 0.2s, visibility 0s linear 0.2s; }
+  .notilla-drawer.is-open { opacity: 1; transition: opacity 0.2s, visibility 0s; }
+}
+.notilla-drawer-grip { flex: none; display: flex; justify-content: center; padding: 8px 0 4px; cursor: ns-resize; touch-action: none; }
+.notilla-drawer-grip:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-drawer-grip-bar { width: 40px; height: 5px; border-radius: 3px; background: var(--background-modifier-border); }
+.notilla-drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px 6px 16px; }
+.notilla-drawer-title { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.notilla-drawer-icon { display: flex; color: var(--text-muted); }
+.notilla-drawer-icon svg { width: 16px; height: 16px; }
+.notilla-drawer-count { color: var(--text-muted); font-weight: 400; }
+.notilla-drawer-actions { display: flex; align-items: center; gap: 2px; }
+.notilla-drawer-style.is-hidden { display: none; }
+.notilla-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px 16px; }
+.notilla-drawer-body.is-fill { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.notilla-tool-empty { padding: 24px 0; color: var(--text-muted); text-align: center; }
+
+/* Verbindungen */
+.notilla-conn-section + .notilla-conn-section { margin-top: 18px; }
+.notilla-conn-count { color: var(--text-faint); }
+.notilla-conn-list { display: flex; flex-direction: column; }
+.notilla-conn-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.notilla-conn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.notilla-conn-list .notilla-conn { border-bottom: 1px solid var(--background-modifier-border); border-radius: 0; padding: 10px 4px; }
+.notilla-conn-tiles .notilla-conn { border: 1px solid var(--background-modifier-border); background: var(--background-primary); }
+.notilla-conn:hover { background: var(--background-secondary); }
+.notilla-conn:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-conn.is-missing { opacity: 0.6; }
+.notilla-conn-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.notilla-conn-icon { display: flex; color: var(--text-muted); flex: none; }
+.notilla-conn-icon svg { width: 15px; height: 15px; }
+.notilla-conn-title { font-weight: 600; color: var(--text-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-conn-folder { flex: none; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.notilla-conn-sentence { color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; }
+.notilla-conn-sentence strong { color: var(--text-normal); }
+.notilla-conn-preview {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.notilla-conn .notilla-pills { margin-top: 2px; }
+button.notilla-conn-action { align-self: flex-start; margin-top: 4px; font-size: var(--font-ui-smaller); }
+.notilla-conn-list button.notilla-conn-action { position: absolute; right: 4px; top: 8px; margin: 0; }
+
+/* Gliederung */
+.notilla-toc { display: flex; flex-direction: column; }
+button.notilla-toc-item {
+  all: unset;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--text-normal);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button.notilla-toc-item:hover { background: var(--background-modifier-hover); }
+button.notilla-toc-item:focus-visible { outline: 2px solid var(--interactive-accent); }
+button.notilla-toc-item.is-active { background: var(--background-modifier-hover); color: var(--text-accent); font-weight: 600; }
+
+/* Randnotiz */
+.notilla-randnotiz { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 0 16px 16px; }
+.notilla-randnotiz textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 80px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #FFF3B0;
+  color: #3A3000;
+  font-size: var(--font-text-size);
+  line-height: 1.55;
+  resize: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.notilla-randnotiz textarea::placeholder { color: #7A6A20; }
+.notilla-randnotiz textarea:focus-visible { outline: 2px solid #C99A00; outline-offset: -2px; }
+.notilla-randnotiz-locked { margin-top: 8px; color: var(--text-muted); font-size: var(--font-ui-small); }
+
+/* Aufgaben */
+.notilla-tasks { display: flex; flex-direction: column; }
+.notilla-task { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--background-modifier-border); transition: opacity 0.3s; }
+.notilla-task.is-done { opacity: 0.4; }
+button.notilla-task-box { all: unset; display: flex; color: var(--text-muted); cursor: pointer; }
+button.notilla-task-box:hover { color: var(--interactive-accent); }
+button.notilla-task-box:focus-visible { outline: 2px solid var(--interactive-accent); border-radius: 50%; }
+button.notilla-task-box svg { width: 18px; height: 18px; }
+button.notilla-task-text { all: unset; flex: 1; min-width: 0; color: var(--text-normal); cursor: pointer; }
+button.notilla-task-text:focus-visible { outline: 2px solid var(--interactive-accent); }
+.notilla-task-due { flex: none; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+
+/* Notiz-Info */
+.notilla-info { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; padding-top: 4px; }
+.notilla-info-label { color: var(--text-muted); }
+.notilla-info-value { color: var(--text-normal); font-variant-numeric: tabular-nums; }
+
+/* Karte */
+.notilla-graph-bar { flex: none; display: flex; justify-content: flex-end; padding: 0 16px 6px; }
+canvas.notilla-graph { flex: 1; width: 100%; min-height: 0; cursor: pointer; }
+
+/* ---------- Stichwort-Widget (Seitenleiste) ---------- */
+.notilla-widget-host { display: flex; flex-direction: column; padding: 0 !important; overflow: hidden !important; }
+.notilla-widget { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+button.notilla-widget-head {
+  all: unset;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 6px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+button.notilla-widget-head:hover { color: var(--text-normal); }
+button.notilla-widget-head:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-widget-count { font-weight: 600; letter-spacing: 0; }
+button.notilla-widget-head { gap: 8px; }
+button.notilla-widget-head .notilla-widget-count { margin-left: auto; color: var(--text-faint); }
+.notilla-widget-search { flex: none; position: relative; display: flex; align-items: center; margin: 2px 10px 6px; }
+.notilla-widget-search-icon { position: absolute; left: 8px; display: flex; color: var(--text-muted); pointer-events: none; }
+.notilla-widget-search-icon svg { width: 14px; height: 14px; }
+.notilla-widget-search input[type='search'] { width: 100%; height: 28px; padding-left: 28px; border-radius: 6px; font-size: var(--font-ui-small); }
+.notilla-widget-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 10px; }
+.notilla-widget-letter { padding: 8px 8px 2px; color: var(--text-faint); font-size: var(--font-ui-smaller); font-weight: 700; }
+button.notilla-widget-row {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: var(--radius-s, 4px);
+  color: var(--nav-item-color, var(--text-muted));
+  font-size: var(--nav-item-size, var(--font-ui-small));
+  cursor: pointer;
+}
+button.notilla-widget-row:hover { background: var(--nav-item-background-hover, var(--background-modifier-hover)); color: var(--text-normal); }
+button.notilla-widget-row:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-widget-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 16px; color: var(--text-faint); }
+.notilla-widget-icon svg { width: 14px; height: 14px; }
+.notilla-widget-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-widget-n { flex: none; color: var(--text-faint); font-size: var(--font-ui-smaller); font-variant-numeric: tabular-nums; }
+.notilla-widget-create { color: var(--text-accent) !important; }
+.notilla-widget-empty { padding: 12px 8px; color: var(--text-muted); font-size: var(--font-ui-small); }
+
+/* ---------- Ordner-Icons ---------- */
+.notilla-ficon { display: inline-flex; align-items: center; flex: none; margin-right: 6px; color: var(--text-normal); }
+.notilla-ficon svg { width: 15px; height: 15px; }
+.notilla-ficon.is-standard { color: var(--text-muted); }
+.nav-folder-title.has-notilla-icon, .nav-file-title.has-notilla-icon { align-items: center; }
+
+.notilla-icon-modal { width: min(560px, 94vw); }
+input.notilla-icon-search { width: 100%; height: 36px; margin-bottom: 12px; }
+.notilla-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 4px;
+  height: min(320px, 45vh);
+  overflow-y: auto;
+  align-content: start;
+  color: var(--text-normal);
+}
+button.notilla-icon-cell {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+}
+button.notilla-icon-cell svg { width: 20px; height: 20px; }
+button.notilla-icon-cell:hover { background: var(--background-modifier-hover); }
+button.notilla-icon-cell:focus-visible { outline: 2px solid var(--interactive-accent); }
+button.notilla-icon-cell.is-current { background: var(--background-modifier-active-hover); }
+.notilla-icon-more { grid-column: 1 / -1; height: 1px; }
+.notilla-icon-none { grid-column: 1 / -1; padding: 24px 0; color: var(--text-muted); text-align: center; }
+.notilla-icon-colors { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+button.notilla-icon-swatch {
+  all: unset;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+button.notilla-icon-swatch.is-active { outline: 2px solid var(--text-normal); outline-offset: 2px; }
+button.notilla-icon-swatch:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+button.notilla-icon-nocolor.is-active { background: var(--background-modifier-active-hover); }
+button.notilla-icon-reset { margin-left: auto; }
+
+/* ---------- Suchpalette ---------- */
+.modal-container:has(> .notilla-pal) { align-items: flex-start; }
+.modal.notilla-pal {
+  margin-top: 10vh;
+  width: min(760px, 96vw);
+  max-height: min(640px, 86vh);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.notilla-pal .modal-content { display: flex; flex-direction: column; min-height: 0; padding: 0; }
+.notilla-pal-field { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 18px; flex: none; }
+.notilla-pal-icon { display: flex; color: var(--text-muted); }
+.notilla-pal-icon svg { width: 18px; height: 18px; }
+.notilla-pal-field input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 19px;
+  padding: 0;
+}
+.notilla-pal-count { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.notilla-pal-chips {
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px;
+  overflow-x: auto;
+  flex: none;
+  border-top: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  scrollbar-width: none;
+}
+button.notilla-pal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.notilla-pal-chip svg { width: 14px; height: 14px; }
+button.notilla-pal-chip:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+button.notilla-pal-chip.is-active { background: var(--interactive-accent); color: var(--text-on-accent); }
+.notilla-pal-list { flex: none; height: min(440px, 52vh); overflow-y: auto; padding: 0 8px 10px; overscroll-behavior: contain; }
+.notilla-pal-head { font-size: 12px; font-weight: 500; color: var(--text-muted); padding: 14px 12px 6px; }
+.notilla-pal-gap { height: 8px; }
+.notilla-pal-hint { font-size: 12.5px; color: var(--text-muted); padding: 14px 12px 4px; }
+.notilla-pal-row { padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+.notilla-pal-row:hover { background: var(--background-modifier-hover); }
+.notilla-pal-row.is-selected { background: var(--background-modifier-active-hover); }
+.notilla-pal-line { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.notilla-pal-ricon { display: flex; flex: none; color: var(--text-muted); }
+.notilla-pal-ricon svg { width: 16px; height: 16px; }
+.notilla-pal-ricon.is-accent { color: var(--interactive-accent); }
+.notilla-pal-ricon.is-done { color: var(--text-faint); }
+.notilla-pal-title { font-size: 14.5px; color: var(--text-normal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.notilla-pal-title.is-done { color: var(--text-muted); text-decoration: line-through; }
+.notilla-pal-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.notilla-pal-detail svg { width: 12px; height: 12px; flex: none; }
+.notilla-pal-excerpt {
+  margin: 3px 0 0 26px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.notilla-pal-excerpt mark { background: rgba(237, 186, 41, 0.35); color: var(--text-normal); border-radius: 3px; padding: 0 1px; }
+button.notilla-pal-x {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  flex: none;
+}
+button.notilla-pal-x svg { width: 12px; height: 12px; }
+.notilla-pal-status { font-size: 12px; color: var(--text-muted); padding: 6px 20px; flex: none; }
+.notilla-pal-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 36px;
+  padding: 0 18px;
+  flex: none;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.notilla-pal-foot kbd { font-size: 11px; padding: 1px 5px; border-radius: 4px; background: var(--background-modifier-border); }
+.is-mobile .notilla-pal-foot { display: none; }
+.is-mobile .modal.notilla-pal { margin-top: max(env(safe-area-inset-top), 12px); }
+.notilla-pal-status { min-height: 0; }
+
+/* ---------- Einstellungen ---------- */
+body.notilla-no-bar .notilla-bar, body.notilla-no-bar .notilla-drawer-wrap { display: none !important; }
+body.notilla-no-save .notilla-save { display: none !important; }
+
+.setting-item.notilla-setting-tool { padding-left: 18px; border-top: none; }
+
+/* ---------- Literatur: Cover und Regal (Notilla: WorkCoverView, LiteratureView) ---------- */
+.notilla-cover {
+  position: relative;
+  flex: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--background-modifier-border);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+.notilla-cover.is-small { border-radius: 4px; }
+.notilla-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.notilla-cover.is-placeholder { display: flex; align-items: flex-end; }
+.notilla-cover-text { padding: 8px; color: #ffffff; font-size: 11px; line-height: 1.25; overflow: hidden; }
+.notilla-cover-text.is-large { padding: 12px; font-size: 14px; }
+.notilla-cover-title { font-weight: 700; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.notilla-cover-subtitle { opacity: 0.8; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.notilla-cover-badge {
+  position: absolute; right: 5px; bottom: 5px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.notilla-cover-badge svg { width: 13px; height: 13px; stroke-width: 2.5; }
+.notilla-cover-badge.is-vorgemerkt { background: #B7791F; }
+.notilla-cover-badge.is-dabei { background: #2F6FDB; }
+.notilla-cover-badge.is-fertig { background: #2F8F4E; }
+.theme-dark .notilla-cover-badge.is-vorgemerkt { background: #C27C0E; }
+.theme-dark .notilla-cover-badge.is-dabei { background: #3B7BE5; }
+.theme-dark .notilla-cover-badge.is-fertig { background: #2E9A54; }
+.notilla-cover-rating {
+  position: absolute; left: 5px; top: 5px;
+  padding: 1px 6px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62); color: #ffffff; font-size: 11px; font-weight: 600;
+}
+.notilla-star { color: #F5C451; }
+.notilla-shelf-row {
+  display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 14px;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.notilla-shelf-grid { display: flex; flex-wrap: wrap; gap: 18px; padding: 4px 2px 14px; }
+.notilla-shelf-item { flex: none; cursor: pointer; scroll-snap-align: start; border-radius: 6px; }
+.notilla-shelf-item:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 3px; }
+.notilla-shelf-item:hover .notilla-cover { transform: translateY(-2px); transition: transform 120ms ease-out; }
+.notilla-shelf-title {
+  margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.notilla-shelf-status { margin-top: 2px; font-size: 11.5px; color: var(--text-muted); }
+.notilla-shelf-status.is-active { color: var(--interactive-accent); font-weight: 500; }
+.notilla-shelf-status.is-missing { color: var(--text-faint); font-style: italic; }
+
+/* ---------- Literatur: Übersicht und Seite je Art (Notilla: LiteratureView, LiteratureKindPage) ---------- */
+.notilla-lit { padding: 0 !important; }
+.notilla-lit-head { max-width: 1100px; margin: 0 auto; padding: 28px 48px 8px; }
+.notilla-lit-body { max-width: 1100px; margin: 0 auto; padding: 12px 48px 64px; }
+.notilla-lit.is-narrow .notilla-lit-head, .notilla-lit.is-narrow .notilla-lit-body { padding-left: 16px; padding-right: 16px; }
+.notilla-lit-back {
+  background: none !important; box-shadow: none !important; border: none; padding: 0; height: auto;
+  color: var(--text-accent); font-size: 13px; cursor: pointer; margin-bottom: 8px;
+}
+.notilla-lit-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.notilla-lit-titles { min-width: 0; }
+.notilla-lit-title { margin: 0; font-size: 30px; font-weight: 750; letter-spacing: -0.01em; }
+.notilla-lit-count { margin-top: 4px; color: var(--text-muted); font-size: 13px; }
+.notilla-lit-actions { display: flex; align-items: center; gap: 10px; }
+.notilla-lit-search { position: relative; display: flex; align-items: center; }
+.notilla-lit-search-icon { position: absolute; left: 9px; color: var(--text-faint); display: flex; pointer-events: none; }
+.notilla-lit-search-icon svg { width: 14px; height: 14px; }
+.notilla-lit-search input { width: 240px; padding-left: 28px; }
+.notilla-lit.is-narrow .notilla-lit-search input { width: 160px; }
+.notilla-lit-add { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.notilla-lit-add svg { width: 14px; height: 14px; }
+.notilla-lit-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.notilla-lit-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.notilla-lit-tabs button.notilla-chip.is-empty { opacity: 0.55; }
+.notilla-lit-bar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.notilla-lit-drop {
+  background: none !important; box-shadow: none !important; border: none; height: auto; padding: 4px 6px;
+  font-size: 12.5px; color: var(--text-muted); cursor: pointer; border-radius: 6px;
+}
+.notilla-lit-drop:hover { color: var(--text-normal); background: var(--background-modifier-hover) !important; }
+.notilla-lit-switch { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--background-modifier-border); }
+.notilla-lit-switch button {
+  background: none; box-shadow: none; border: none; height: auto; padding: 3px 10px;
+  font-size: 12px; border-radius: 6px; color: var(--text-muted); cursor: pointer;
+}
+.notilla-lit-switch button.is-active { background: var(--background-primary); color: var(--text-normal); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+
+.notilla-lit-shelf { margin-top: 22px; }
+.notilla-lit-shelf-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.notilla-lit-shelf-name { font-size: 17px; font-weight: 700; }
+.notilla-lit-shelf-count { color: var(--text-muted); font-size: 13px; }
+.notilla-lit-more {
+  margin-left: auto; background: none !important; box-shadow: none !important; border: none; height: auto; padding: 0;
+  font-size: 12.5px; color: var(--text-accent); cursor: pointer;
+}
+
+.notilla-lit-empty { padding: 56px 16px; text-align: center; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.notilla-lit-empty-icon svg { width: 36px; height: 36px; color: var(--text-faint); }
+.notilla-lit-empty-title { font-size: 17px; font-weight: 700; color: var(--text-normal); }
+.notilla-lit-empty button { margin-top: 8px; }
+
+.notilla-lit-list {
+  margin-top: 8px; border: 1px solid var(--background-modifier-border); border-radius: 10px; overflow: hidden;
+  background: var(--background-primary);
+}
+.notilla-lit-row {
+  display: flex; align-items: center; gap: 12px; padding: 8px 16px; min-height: 52px;
+  border-top: 1px solid var(--background-modifier-border); cursor: pointer;
+}
+.notilla-lit-row:first-child { border-top: none; }
+.notilla-lit-row:hover { background: var(--background-modifier-hover); }
+.notilla-lit-row:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-lit-row.is-head {
+  min-height: 0; padding-top: 8px; padding-bottom: 8px; cursor: default; background: var(--background-secondary);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted);
+}
+.notilla-lit-row.is-head:hover { background: var(--background-secondary); }
+.notilla-lit-group {
+  padding: 10px 16px 6px; font-size: 12.5px; font-weight: 700; background: var(--background-secondary-alt);
+  border-top: 1px solid var(--background-modifier-border);
+}
+.notilla-lit-col { flex: none; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.notilla-lit-col.is-title { flex: 1 1 140px; display: flex; align-items: center; gap: 10px; }
+.is-table .notilla-lit-col.is-title { display: block; }
+.notilla-lit-col.is-cover { width: 36px; }
+.notilla-lit-col.is-creator { width: 120px; }
+.notilla-lit-col.is-kind { width: 90px; color: var(--text-muted); }
+.notilla-lit-col.is-status { width: 110px; }
+.notilla-lit-col.is-progress { width: 140px; }
+.notilla-lit-col.is-rating { width: 96px; }
+.notilla-lit-col.is-runs { width: 100px; color: var(--text-muted); }
+.notilla-lit-col.is-platform { width: 104px; color: var(--text-muted); }
+.notilla-lit-col.is-keywords { width: 150px; display: flex; gap: 4px; align-items: center; }
+.notilla-lit-col.is-zettel { width: 50px; text-align: right; color: var(--text-muted); }
+.notilla-lit-col.is-changed { width: 80px; color: var(--text-muted); }
+.notilla-lit-col.is-more { width: 28px; }
+.notilla-lit.is-narrow .notilla-lit-list:not(.is-table) .notilla-lit-col:is(.is-kind, .is-progress, .is-changed) { display: none; }
+.notilla-lit-sort {
+  background: none !important; box-shadow: none !important; border: none; height: auto; padding: 0; text-align: left;
+  font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer;
+}
+.notilla-lit-sort.is-active { color: var(--text-normal); }
+.notilla-lit-titletext { min-width: 0; }
+.notilla-lit-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-lit-by { color: var(--text-muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-lit-status { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.notilla-lit-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--text-faint); }
+.notilla-lit-dot.is-vorgemerkt { background: #B7791F; }
+.notilla-lit-dot.is-dabei { background: #2F6FDB; }
+.notilla-lit-dot.is-fertig { background: #2F8F4E; }
+.notilla-lit-track { height: 5px; border-radius: 3px; background: var(--background-modifier-border); overflow: hidden; margin-bottom: 3px; }
+.notilla-lit-fill { height: 100%; border-radius: 3px; background: var(--interactive-accent); }
+.notilla-lit-fill.is-fertig { background: #2F8F4E; }
+.notilla-lit-pill {
+  background: var(--background-secondary) !important; box-shadow: none !important; border: 1px solid var(--background-modifier-border);
+  height: auto; padding: 1px 8px; border-radius: 999px; font-size: 11px; cursor: pointer; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 110px;
+}
+.notilla-stars-static { color: #F5C451; letter-spacing: 1px; }
+
+/* Fenster „Quelle hinzufügen“ und kleine Eingaben */
+.notilla-add-work .notilla-add-title { width: 100%; font-size: 18px; font-weight: 600; padding: 8px 10px; }
+.notilla-add-row { display: flex; gap: 8px; margin-top: 10px; }
+.notilla-add-row input { flex: 1; min-width: 0; }
+.notilla-add-hint { min-height: 18px; margin-top: 6px; font-size: 12px; color: var(--text-error); }
+.notilla-add-chips { display: flex; gap: 8px; margin-top: 6px; }
+.notilla-add-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.notilla-add-keys { font-size: 11.5px; color: var(--text-faint); }
+.is-mobile .notilla-add-keys { display: none; }
+.notilla-prompt-row { display: flex; align-items: center; gap: 6px; }
+.notilla-prompt-row input { flex: 1; min-width: 0; }
+.notilla-prompt-prefix { color: var(--text-muted); }
+.notilla-regal-bases { padding: 8px 16px 32px; }
+.notilla-widget-lit { margin: 2px 6px 6px; width: calc(100% - 12px); }
+
+/* ---------- Literatur: Werkseite (Notilla: WorkDetailView) ---------- */
+.notilla-work { padding: 0 !important; }
+.notilla-work-hero { position: relative; overflow: hidden; background: #212529; color: #ffffff; }
+.notilla-work-hero-blur {
+  position: absolute; inset: -40px; background-size: cover; background-position: center;
+  filter: blur(36px) saturate(1.2); opacity: 0.35; pointer-events: none;
+}
+.notilla-work-hero-inner {
+  position: relative; max-width: 1100px; margin: 0 auto; padding: 28px 48px 30px;
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.notilla-work-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.notilla-work-crumbs { font-size: 13px; color: #c9cbd1; }
+.notilla-work-crumbs button, .notilla-work-link {
+  background: none !important; box-shadow: none !important; border: none; height: auto; padding: 0;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.notilla-work-crumbs button:hover { color: #ffffff; text-decoration: underline; }
+.notilla-work-titlerow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.notilla-work-title { margin: 0; font-size: 30px; font-weight: 750; line-height: 1.15; color: #ffffff; overflow-wrap: anywhere; }
+.notilla-work-pen { color: #c9cbd1; }
+.notilla-work-title-input { font-size: 24px; font-weight: 700; min-width: 260px; }
+.notilla-work-hero .notilla-work-hint { color: #ffb4a8; }
+.notilla-work-subtitle { font-size: 15px; color: #e3e4e8; }
+.notilla-work-by { font-size: 13.5px; color: #c9cbd1; }
+.notilla-work-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.notilla-work-chips:empty { display: none; }
+.notilla-work-chip {
+  background: rgba(255, 255, 255, 0.12) !important; box-shadow: none !important; border: none; color: #ffffff;
+  height: auto; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+}
+.notilla-work-stars { display: flex; gap: 2px; }
+.notilla-work-stars button {
+  background: none !important; box-shadow: none !important; border: none; height: auto; padding: 0 2px;
+  font-size: 20px; line-height: 1; color: rgba(255, 255, 255, 0.45); cursor: pointer;
+}
+.notilla-work-stars button.is-on { color: #F5C451; }
+.notilla-work-status { display: inline-flex; align-self: flex-start; padding: 2px; border-radius: 9px; background: rgba(255, 255, 255, 0.12); }
+.notilla-work-status button {
+  background: none !important; box-shadow: none !important; border: none; height: auto; padding: 4px 12px;
+  border-radius: 7px; font-size: 12.5px; color: #e3e4e8; cursor: pointer;
+}
+.notilla-work-status button.is-active { color: #ffffff; font-weight: 600; }
+.notilla-work-status button.is-active.is-vorgemerkt { background: #B7791F !important; }
+.notilla-work-status button.is-active.is-dabei { background: #2F6FDB !important; }
+.notilla-work-status button.is-active.is-fertig { background: #2F8F4E !important; }
+.notilla-work-runs { font-size: 13px; color: #c9cbd1; }
+.notilla-work-again { align-self: flex-start; }
+.notilla-work-progress { max-width: 360px; }
+.notilla-work-progress .notilla-lit-track { background: rgba(255, 255, 255, 0.18); height: 6px; }
+.notilla-work-progress-line { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.notilla-work-progress-text {
+  background: none !important; box-shadow: none !important; border: none; height: auto; padding: 0;
+  color: #ffffff; font-size: 13px; cursor: pointer; text-decoration: underline dotted rgba(255, 255, 255, 0.5);
+}
+.notilla-work-step {
+  background: rgba(255, 255, 255, 0.14) !important; box-shadow: none !important; border: none; color: #ffffff;
+  height: auto; padding: 2px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer;
+}
+.notilla-work-side { display: flex; flex-direction: column; gap: 8px; align-items: stretch; flex: none; }
+.notilla-work-side button { white-space: nowrap; }
+.notilla-work-more { align-self: flex-end; }
+
+.notilla-work-body {
+  max-width: 1100px; margin: 0 auto; padding: 24px 48px 64px;
+  display: grid; grid-template-columns: 1fr; gap: 8px 36px;
+}
+.notilla-work.is-wide .notilla-work-body { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.notilla-work-col { min-width: 0; }
+.notilla-work-section { margin-bottom: 28px; }
+.notilla-work-section-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.notilla-work-section-title { font-size: 16px; font-weight: 700; }
+.notilla-work-section-count { color: var(--text-muted); font-size: 13px; }
+.notilla-work-section-head .notilla-work-link { margin-left: auto; color: var(--text-accent); font-size: 12.5px; }
+.notilla-work-notes { padding: 4px 0; }
+.notilla-work-faint { color: var(--text-faint); font-size: 13px; }
+.notilla-work-quick { position: relative; display: flex; align-items: center; margin-bottom: 10px; }
+.notilla-work-quick-icon { position: absolute; left: 9px; display: flex; color: var(--text-faint); pointer-events: none; }
+.notilla-work-quick-icon svg { width: 14px; height: 14px; }
+.notilla-work-quick input { width: 100%; padding-left: 28px; }
+.notilla-work-zettel { display: flex; flex-direction: column; gap: 8px; }
+.notilla-work-subhead { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.notilla-work-zrow { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.notilla-work-zrow:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; border-radius: 8px; }
+.notilla-work-place { flex: none; width: 64px; padding-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--text-accent); text-align: right; }
+.notilla-work-card {
+  flex: 1; min-width: 0; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid var(--background-modifier-border); background: var(--background-primary);
+}
+.notilla-work-zrow:hover .notilla-work-card { background: var(--background-modifier-hover); }
+.notilla-work-card .notilla-lit-by { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.notilla-work-quote { padding: 10px 14px; border-left: 3px solid var(--interactive-accent); background: var(--background-secondary); border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+.notilla-work-quote-text { white-space: pre-wrap; font-style: italic; line-height: 1.5; }
+.notilla-work-quote-foot { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 12px; }
+.notilla-work-quote-foot .notilla-work-link { color: var(--text-accent); }
+.notilla-work-about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.notilla-work-label { font-size: 12.5px; color: var(--text-muted); }
+.notilla-work-value { min-width: 0; font-size: 13px; }
+.notilla-work-value input { width: 100%; }
+.notilla-work-about .notilla-lit-drop { justify-self: start; padding-left: 0; }
+.notilla-work-hint { font-size: 11.5px; color: var(--text-error); }
+.notilla-work-hint:empty { display: none; }
+.notilla-work-way { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.notilla-work-way li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+.notilla-work-way li.is-current { background: var(--background-modifier-hover); font-weight: 600; }
+.notilla-work-way-n {
+  width: 20px; height: 20px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; background: var(--background-modifier-border);
+}
+.notilla-work-way li.is-current .notilla-work-way-n { background: var(--interactive-accent); color: var(--text-on-accent); }
+.notilla-work-way-value { margin-left: auto; color: var(--text-muted); }
+.notilla-work-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.notilla-work-kw { display: inline-flex; align-items: center; gap: 2px; max-width: none; padding: 1px 4px 1px 8px; }
+.notilla-work-kw button { background: none !important; box-shadow: none !important; border: none; height: auto; padding: 0 2px; font-size: 12px; cursor: pointer; }
+.notilla-work-kw-x { color: var(--text-faint); }
+.notilla-work-kw-add input { width: 100%; }
+.notilla-work-kw-suggest { display: flex; flex-direction: column; margin-top: 4px; }
+.notilla-work-kw-option {
+  background: none !important; box-shadow: none !important; border: none; height: auto; padding: 4px 8px;
+  text-align: left; font-size: 12.5px; border-radius: 6px; cursor: pointer;
+}
+.notilla-work-kw-option:hover { background: var(--background-modifier-hover) !important; }
+.notilla-work:not(.is-wide) .notilla-work-hero-inner { flex-wrap: wrap; padding: 20px 16px 22px; gap: 18px; }
+.notilla-work:not(.is-wide) .notilla-work-side { flex-direction: row; flex-wrap: wrap; width: 100%; }
+.notilla-work:not(.is-wide) .notilla-work-body { padding: 20px 16px 48px; }
+
+/* ---------- Anhänge-Seite (Notilla: AttachmentsArea) ---------- */
+.notilla-attach { padding: 0 !important; display: flex; flex-direction: row; }
+.notilla-attach-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.notilla-attach-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 28px 48px 12px; box-sizing: border-box;
+}
+.notilla-attach-title { margin: 0; font-size: 30px; font-weight: 750; letter-spacing: -0.01em; }
+.notilla-attach-count { margin-top: 4px; color: var(--text-muted); font-size: 13px; }
+.notilla-attach-search { position: relative; display: flex; align-items: center; }
+.notilla-attach-search-icon { position: absolute; left: 9px; color: var(--text-faint); display: flex; pointer-events: none; }
+.notilla-attach-search-icon svg { width: 14px; height: 14px; }
+.notilla-attach-search input { width: 260px; padding-left: 28px; }
+.notilla-attach-body { flex: 1; min-height: 0; overflow: auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 48px 48px; box-sizing: border-box; }
+.notilla-attach-empty { padding: 40px 0; color: var(--text-muted); text-align: center; }
+.notilla-attach-table { width: 100%; border-collapse: collapse; font-size: var(--font-ui-small); table-layout: fixed; }
+.notilla-attach-table th { position: sticky; top: 0; background: var(--background-primary); border-bottom: 1px solid var(--background-modifier-border); text-align: left; padding: 0; z-index: 1; }
+button.notilla-attach-sort {
+  all: unset; box-sizing: border-box; display: block; width: 100%; padding: 8px 10px; cursor: pointer;
+  color: var(--text-muted); font-weight: 600; font-size: var(--font-ui-smaller);
+}
+button.notilla-attach-sort:hover { color: var(--text-normal); }
+button.notilla-attach-sort:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-attach-table th[aria-sort] button.notilla-attach-sort { color: var(--text-normal); }
+.notilla-attach-col-date { width: 100px; }
+.notilla-attach-col-kind { width: 120px; }
+.notilla-attach-col-size { width: 90px; }
+.notilla-attach-col-used { width: 28%; }
+.notilla-attach-table td { padding: 7px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); }
+.notilla-attach-table td.notilla-attach-col-name { color: var(--text-normal); }
+.notilla-attach-table td.notilla-attach-col-date, .notilla-attach-table td.notilla-attach-col-size { font-variant-numeric: tabular-nums; }
+.notilla-attach-row { cursor: pointer; }
+.notilla-attach-row:nth-child(even) { background: var(--background-secondary); }
+.notilla-attach-row:hover { background: var(--background-modifier-hover); }
+.notilla-attach-row:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-attach-col-name { display: table-cell; }
+.notilla-attach-icon { display: inline-flex; vertical-align: -3px; margin-right: 7px; color: var(--text-muted); }
+.notilla-attach-icon svg { width: 16px; height: 16px; }
+.notilla-attach-unused { color: var(--text-faint); }
+.is-mobile .notilla-attach-head, .is-mobile .notilla-attach-body { padding-left: 16px; padding-right: 16px; }
+.notilla-attach-row.is-selected, .notilla-attach-row.is-selected:nth-child(even) { background: var(--background-modifier-active-hover); }
+
+/* Seitenfeld der Anhänge (Notilla: AttachmentInspector) */
+.notilla-attach-inspector {
+  flex: 0 0 340px; min-width: 0; display: flex; flex-direction: column; overflow: auto;
+  background: var(--background-secondary); border-left: 1px solid var(--background-modifier-border);
+}
+.notilla-insp-head { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; height: 46px; flex: none; border-bottom: 1px solid var(--background-modifier-border); }
+.notilla-insp-icon { display: flex; color: var(--text-muted); }
+.notilla-insp-icon svg { width: 16px; height: 16px; }
+.notilla-insp-title { flex: 1; min-width: 0; font-weight: 600; font-size: var(--font-ui-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notilla-insp-actions { display: flex; align-items: center; gap: 6px; padding: 0 10px; height: 42px; flex: none; border-bottom: 1px solid var(--background-modifier-border); }
+.notilla-insp-spacer { flex: 1; }
+button.notilla-insp-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; height: auto; font-size: var(--font-ui-smaller); box-shadow: none; }
+.notilla-insp-btn-icon { display: flex; }
+.notilla-insp-btn-icon svg { width: 13px; height: 13px; }
+button.notilla-insp-btn.mod-warning { background: transparent; color: var(--text-error); border: 1px solid var(--background-modifier-border); }
+button.notilla-insp-btn.mod-warning:hover { background: var(--background-modifier-error-hover, rgba(229, 72, 77, 0.12)); }
+.notilla-insp-preview { flex: 1 1 auto; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--background-primary); overflow: hidden; }
+.notilla-insp-preview.is-pdf { align-items: stretch; justify-content: flex-start; min-height: 360px; }
+.notilla-insp-preview.is-pdf > * { flex: 1; min-height: 0; margin: 0; }
+.notilla-insp-preview.is-pdf .internal-embed, .notilla-insp-preview.is-pdf .pdf-embed { height: 100%; min-height: 360px; }
+.notilla-insp-img { max-width: calc(100% - 20px); max-height: 420px; object-fit: contain; margin: 10px; }
+.notilla-insp-big { display: flex; }
+.notilla-insp-big svg { width: 56px; height: 56px; }
+.notilla-insp-muted { color: var(--text-faint); font-size: var(--font-ui-small); }
+.notilla-insp-sections { display: flex; flex-direction: column; gap: 8px; padding: 10px; flex: none; }
+.notilla-insp-section { border: 1px solid var(--background-modifier-border); border-radius: 9px; background: var(--background-primary); }
+.notilla-insp-section-head { display: flex; align-items: center; gap: 7px; padding: 8px 9px; cursor: pointer; font-size: var(--font-ui-small); font-weight: 600; list-style: none; }
+.notilla-insp-section-head::-webkit-details-marker { display: none; }
+.notilla-insp-section-icon { display: flex; color: var(--interactive-accent); }
+.notilla-insp-section-icon svg { width: 14px; height: 14px; }
+.notilla-insp-section-body { display: flex; flex-direction: column; gap: 7px; padding: 0 10px 10px; font-size: var(--font-ui-small); }
+.notilla-insp-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.notilla-insp-label { flex: 0 0 82px; color: var(--text-muted); }
+.notilla-insp-value { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: text; }
+input.notilla-insp-name { flex: 1; min-width: 0; height: 24px; padding: 2px 6px; font-size: var(--font-ui-small); }
+button.notilla-insp-note { display: flex; align-items: center; gap: 6px; justify-content: flex-start; width: 100%; height: auto; padding: 3px 4px; background: transparent; box-shadow: none; color: var(--text-normal); font-size: var(--font-ui-small); text-align: left; }
+button.notilla-insp-note:hover { background: var(--background-modifier-hover); }
+.notilla-insp-note-icon { display: flex; color: var(--text-muted); }
+.notilla-insp-note-icon svg { width: 13px; height: 13px; }
+
+/* ---------- Dateiliste im Notilla-Stil (Entwurf Variante C) ---------- */
+.notilla-skinned .nav-header { display: none; }
+.notilla-skinned .view-content { display: flex; flex-direction: column; overflow: hidden; }
+.notilla-skinned .nav-files-container { flex: 1 1 auto; min-height: 60px; overflow-y: auto; }
+.notilla-skin-top { flex: none; padding: 10px 10px 4px; }
+.notilla-skin-bar {
+  display: flex; align-items: center; height: 38px; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--background-modifier-border); background: var(--background-primary);
+}
+button.notilla-skin-btn {
+  flex: 1; height: 100%; display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 0; box-shadow: none; background: transparent; padding: 0; cursor: pointer;
+  color: var(--icon-color, var(--text-muted));
+}
+button.notilla-skin-btn svg { width: 18px; height: 18px; }
+button.notilla-skin-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+button.notilla-skin-btn:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+button.notilla-skin-btn.is-note { background: var(--interactive-accent); color: var(--text-on-accent); }
+button.notilla-skin-btn.is-note:hover { background: var(--interactive-accent-hover); color: var(--text-on-accent); }
+.notilla-skin-sep { flex: none; width: 1px; height: 20px; background: var(--background-modifier-border); }
+.notilla-skin-bottom { flex: none; }
+.notilla-skin-top .notilla-pins { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--background-modifier-border); }
+.notilla-skin-top .notilla-pins:empty { display: none; }
+/* Obsidian stylt Knöpfe in der Seitenleiste mit; deshalb hier fest */
+.notilla-skinned button.notilla-pin {
+  display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important;
+  gap: 10px; width: 100%; height: 32px !important; min-height: 32px; padding: 0 10px !important; margin: 0;
+  border: none; box-shadow: none; background: transparent; border-radius: var(--radius-s, 6px); cursor: pointer;
+  color: var(--nav-item-color, var(--text-normal)); font-size: var(--nav-item-size, var(--font-ui-small)); text-align: left; white-space: nowrap;
+}
+.notilla-skinned button.notilla-pin:hover { background: var(--nav-item-background-hover, var(--background-modifier-hover)); color: var(--text-normal); }
+.notilla-skinned button.notilla-pin.is-active { background: var(--nav-item-background-active, var(--background-modifier-active-hover)); color: var(--text-normal); }
+.notilla-skinned button.notilla-pin:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-pin-icon { flex: none; display: flex; color: var(--icon-color, var(--text-muted)); }
+.notilla-pin-icon svg { width: 16px; height: 16px; }
+.notilla-pin-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-skin-top .notilla-pins button.notilla-pin {
+  width: 34px !important; height: 34px !important; min-height: 34px; padding: 0 !important; justify-content: center !important; flex: none;
+}
+.notilla-skin-top .notilla-pins .notilla-pin-icon svg { width: 18px; height: 18px; }
+.notilla-skin-top .notilla-pins button.notilla-pin.is-active .notilla-pin-icon { color: var(--interactive-accent); }
+.notilla-pin-n { flex: none; margin-left: auto; color: var(--text-faint); font-size: var(--font-ui-smaller); font-variant-numeric: tabular-nums; }
+.notilla-skin-bottom { display: flex; flex-direction: column; padding: 0 10px 8px; }
+.notilla-skin-keywords { flex: none; display: flex; flex-direction: column; border-top: 1px solid var(--background-modifier-border); padding-top: 4px; }
+.notilla-skin-keywords .notilla-widget { flex: none; overflow: visible; }
+.notilla-skin-keywords .notilla-widget-list { flex: none; max-height: 200px; overflow-y: auto; }
+.notilla-skin-keywords.has-height .notilla-widget-list { height: var(--notilla-kw-h); max-height: none !important; }
+.notilla-skin-keywords { position: relative; }
+.notilla-kw-grip {
+  flex: none; height: 10px; margin: -4px 0 0; display: flex; align-items: center; justify-content: center;
+  cursor: row-resize; touch-action: none;
+}
+.notilla-kw-grip-bar { width: 36px; height: 4px; border-radius: 2px; background: var(--background-modifier-border-hover, var(--background-modifier-border)); transition: background 120ms ease-out; }
+.notilla-kw-grip:hover .notilla-kw-grip-bar, .notilla-skin-keywords.is-resizing .notilla-kw-grip-bar { background: var(--interactive-accent); }
+.notilla-skin-keywords .notilla-widget-headrow { cursor: row-resize; touch-action: none; }
+.notilla-skin-keywords:has(.notilla-widget.is-collapsed) .notilla-widget-headrow { cursor: default; }
+.notilla-skin-keywords.is-resizing, .notilla-skin-keywords.is-resizing * { user-select: none; cursor: row-resize !important; }
+.notilla-skin-keywords:has(.notilla-widget.is-collapsed) .notilla-kw-grip { display: none; }
+.is-mobile .notilla-kw-grip { height: 20px; }
+.notilla-widget-headrow { flex: none; display: flex; align-items: center; }
+.notilla-widget-headrow button.notilla-widget-head { flex: 1 1 auto; padding-left: 2px; }
+button.notilla-widget-fold {
+  all: unset; flex: none; display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; margin-left: 6px; border-radius: var(--radius-s, 6px); color: var(--text-faint); cursor: pointer;
+}
+button.notilla-widget-fold:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+button.notilla-widget-fold:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+button.notilla-widget-fold svg { width: 14px; height: 14px; }
+.notilla-widget.is-collapsed .notilla-widget-lit,
+.notilla-widget.is-collapsed .notilla-widget-search,
+.notilla-widget.is-collapsed .notilla-widget-list { display: none !important; }
+
+.notilla-customize-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.notilla-customize-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; background: var(--background-secondary); }
+.notilla-customize-row.is-over { outline: 2px dashed var(--interactive-accent); }
+.notilla-customize-grip { display: flex; color: var(--text-faint); cursor: grab; }
+.notilla-customize-icon { display: flex; color: var(--text-muted); }
+.notilla-customize-grip svg, .notilla-customize-icon svg { width: 15px; height: 15px; }
+.notilla-customize-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-customize-empty { color: var(--text-muted); padding: 6px 0; }
+.notilla-skinned button.notilla-widget-row, .notilla-skinned button.notilla-widget-head {
+  display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important;
+}
+.notilla-skinned button.notilla-widget-row { height: 28px !important; padding: 0 8px !important; }
+
+/* Canvas-Seite (Notilla: CanvasArea), Kopf und Tabelle wie die Anhänge-Seite */
+.notilla-canvas-tools { display: flex; align-items: center; gap: 10px; }
+button.notilla-canvas-new { display: inline-flex; align-items: center; gap: 6px; }
+.notilla-canvas-new-icon { display: flex; }
+.notilla-canvas-new-icon svg { width: 14px; height: 14px; }
+.notilla-canvas-th { display: block; padding: 8px 10px; font-weight: 600; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.notilla-canvas-col-folder { width: 30%; }
+.notilla-canvas-col-date { width: 110px; }
+.notilla-attach-table td.notilla-canvas-col-date { font-variant-numeric: tabular-nums; }
+.notilla-canvas-icon { color: var(--interactive-accent); }
+
+/* ---------- iPhone und iPad (Oscar, 09.12.) ---------- */
+/* Seitenleiste: Flächen zum Tippen mindestens 44 pt, Schrift wie Obsidians Dateibaum */
+.is-mobile .notilla-skin-bar { height: 44px; }
+.is-mobile button.notilla-skin-btn svg { width: 20px; height: 20px; }
+.is-mobile .notilla-skinned button.notilla-pin { height: 44px !important; min-height: 44px; font-size: var(--nav-item-size, 16px); }
+.is-mobile .notilla-pin-icon svg { width: 18px; height: 18px; }
+.is-mobile .notilla-skin-top .notilla-pins button.notilla-pin { width: 44px !important; height: 44px !important; min-height: 44px; }
+.is-mobile .notilla-skin-top .notilla-pins .notilla-pin-icon svg { width: 21px; height: 21px; }
+.is-mobile .notilla-skin-top { padding: 8px 14px 10px; }
+.is-mobile .notilla-skin-top .notilla-pins { gap: 10px; margin-top: 6px; }
+/* Ordner bekommen den meisten Platz, die Stichworte höchstens ein gutes Viertel */
+.is-mobile .notilla-skinned .nav-files-container { min-height: 120px; padding-top: 6px; }
+.is-mobile .notilla-skin-bottom { padding: 0 14px 10px; }
+.is-mobile .notilla-skin-keywords { padding-top: 8px; }
+.is-mobile .notilla-skin-keywords:not(.has-height) .notilla-widget-list { max-height: 26vh; }
+.is-mobile .notilla-skinned button.notilla-widget-row { height: 40px !important; padding: 0 10px !important; font-size: var(--nav-item-size, 16px); }
+.is-mobile .notilla-widget-search { margin: 4px 4px 8px; }
+.is-mobile .notilla-widget-search input[type='search'] { height: 36px; font-size: 16px; }
+.is-mobile button.notilla-widget-head { padding: 10px 8px 8px; font-size: var(--font-ui-small); }
+.is-mobile button.notilla-widget-fold { width: 36px; height: 36px; margin-left: 0; }
+.is-mobile button.notilla-widget-fold svg { width: 18px; height: 18px; }
+/* Anhänge und Canvas: schmale Tabelle, nur Name und Datum */
+.is-mobile .notilla-attach-head { flex-wrap: wrap; gap: 12px; padding-top: 20px; }
+.is-mobile .notilla-attach-search input, .is-mobile .notilla-canvas-tools { width: 100%; }
+.is-mobile .notilla-attach-search { flex: 1; }
+.is-mobile .notilla-attach-col-kind, .is-mobile .notilla-attach-col-size, .is-mobile .notilla-attach-col-used,
+.is-mobile .notilla-canvas-col-folder { display: none; }
+.is-mobile .notilla-attach-table td { padding-top: 12px; padding-bottom: 12px; }
+/* Seitenfeld der Anhänge: über die ganze Breite statt daneben */
+.is-mobile .notilla-attach { position: relative; }
+.is-mobile .notilla-attach-inspector { position: absolute; inset: 0; z-index: 5; border-left: none; padding-bottom: var(--notilla-bottom, 0px); }
+
+/* ---------- Projekte (Entwürfe A-Liste, B-Kanban, C-Liste, C-Kanban-b) ---------- */
+.notilla-projects, .notilla-project { padding: 0 !important; display: flex; flex-direction: column; }
+.notilla-projects-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 32px 48px 20px; box-sizing: border-box;
+}
+.notilla-projects-title { margin: 0; font-size: 30px; font-weight: 750; letter-spacing: -0.01em; }
+.notilla-projects-count { margin-top: 4px; color: var(--text-muted); font-size: 13px; }
+.notilla-projects-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.notilla-projects-tools .notilla-attach-search input { width: 200px; }
+button.notilla-projects-new { display: inline-flex; align-items: center; gap: 6px; }
+button.notilla-projects-new svg { width: 14px; height: 14px; }
+.notilla-projects-body { flex: 1; min-height: 0; overflow: auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 48px 48px; box-sizing: border-box; }
+.notilla-projects-empty { padding: 40px 0; color: var(--text-muted); text-align: center; }
+
+.notilla-seg { display: flex; background: var(--background-modifier-hover); border-radius: 8px; padding: 3px; }
+.notilla-seg button {
+  all: unset; cursor: pointer; border-radius: 6px; padding: 5px 12px; font-size: 12.5px; color: var(--text-muted);
+}
+.notilla-seg button.is-active { background: var(--background-primary); color: var(--text-normal); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.notilla-seg button:focus-visible { outline: 2px solid var(--interactive-accent); }
+
+.notilla-projects-group { margin-bottom: 24px; }
+.notilla-projects-label {
+  display: flex; align-items: center; gap: 6px; padding: 0 0 8px;
+  font-size: 11.5px; font-weight: 650; color: var(--text-muted); letter-spacing: .04em; text-transform: uppercase;
+}
+button.notilla-projects-label.is-toggle { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 6px 4px;
+  font-size: 12px; font-weight: 650; color: var(--text-muted); letter-spacing: .04em; text-transform: uppercase; }
+.notilla-projects-label svg { width: 12px; height: 12px; }
+
+.notilla-project-row {
+  display: flex; align-items: center; gap: 16px; padding: 14px 4px; border-top: 1px solid var(--background-modifier-border);
+  cursor: pointer; border-radius: 4px;
+}
+.notilla-project-row:hover { background: var(--background-modifier-hover); }
+.notilla-project-row:focus-visible, .notilla-project-card:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-project-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.notilla-project-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.notilla-project-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notilla-project-goal { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notilla-project-next { width: 280px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-normal); min-width: 0; }
+.notilla-project-next span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notilla-project-next svg { width: 14px; height: 14px; color: var(--text-faint); flex: none; }
+.notilla-project-progress { width: 100px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.notilla-project-due { width: 90px; text-align: right; font-size: 12px; color: var(--text-faint); }
+.notilla-ring { flex: none; }
+.notilla-ring-track { stroke: var(--background-modifier-border); }
+
+.notilla-board { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+.notilla-lane { display: flex; flex-direction: column; gap: 10px; min-width: 0; background: var(--background-secondary); border-radius: 14px; padding: 12px; transition: box-shadow .12s; }
+.notilla-lane.is-over { box-shadow: inset 0 0 0 2px var(--interactive-accent); }
+.notilla-lane-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 4px; font-size: 13px; font-weight: 650; color: var(--text-normal); }
+.notilla-lane-count { background: var(--background-primary); border-radius: 10px; padding: 1px 8px; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+.notilla-lane-empty { border: 1px dashed var(--background-modifier-border-hover); border-radius: 10px; padding: 18px 12px; font-size: 12.5px; color: var(--text-faint); text-align: center; }
+.notilla-project-card {
+  background: var(--background-primary); border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06); cursor: pointer;
+}
+.notilla-project-card.is-dragging { opacity: .4; }
+.notilla-project-card .notilla-project-name { font-size: 14px; }
+.notilla-project-card .notilla-project-goal { font-size: 12px; }
+.notilla-project-tile {
+  width: 34px; height: 34px; border-radius: 9px; flex: none; display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 750; color: var(--tile); background: color-mix(in srgb, var(--tile) 12%, transparent);
+}
+
+.notilla-newproject-colors { display: flex; gap: 10px; }
+button.notilla-newproject-dot {
+  all: unset; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; background: var(--dot);
+  box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 3px transparent;
+}
+button.notilla-newproject-dot.is-active { box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 4px var(--dot); }
+button.notilla-newproject-dot:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 3px; }
+
+.is-mobile .notilla-projects-head, .is-mobile .notilla-projects-body { padding-left: 16px; padding-right: 16px; }
+.is-mobile .notilla-projects-body { padding-bottom: calc(48px + var(--notilla-bottom, 0px)); }
+.is-mobile .notilla-projects-tools .notilla-attach-search { display: none; }
+.is-mobile .notilla-project-next, .is-mobile .notilla-project-due { display: none; }
+.is-mobile .notilla-board { grid-template-columns: repeat(3, 80vw); overflow-x: auto; scroll-snap-type: x mandatory; }
+.is-mobile .notilla-lane { scroll-snap-align: start; }
+
+/* Projektseite (Entwürfe C-Liste, C-Kanban-b) */
+.notilla-project-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 48px 0; }
+button.notilla-project-back { all: unset; cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--text-muted); }
+button.notilla-project-back:hover { color: var(--text-normal); }
+button.notilla-project-back svg { width: 12px; height: 12px; }
+.notilla-project-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 48px 48px; }
+.notilla-project-head, .notilla-project-list { width: 100%; max-width: 720px; margin: 0 auto; }
+.notilla-project-body.is-kanban .notilla-project-head { max-width: none; }
+.notilla-project-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.notilla-project-titleRow { display: flex; align-items: center; gap: 12px; }
+.notilla-project-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.notilla-project-goalText { font-size: 14.5px; color: var(--text-muted); line-height: 1.5; padding-left: 38px; }
+.notilla-project-meta { display: flex; flex-wrap: wrap; gap: 16px; padding-left: 38px; font-size: 12.5px; color: var(--text-faint); }
+.notilla-project-meta button.notilla-project-metaBtn { all: unset; cursor: pointer; border-radius: 5px; padding: 1px 6px; margin: -1px -6px; color: var(--text-muted); }
+.notilla-project-meta button.notilla-project-metaBtn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.notilla-project-meta button.notilla-project-metaBtn:focus-visible { outline: 2px solid var(--interactive-accent); }
+.notilla-project-meta button.notilla-project-metaBtn.is-empty { color: var(--text-faint); }
+.notilla-pie { flex: none; }
+
+.notilla-project-section { margin-bottom: 26px; }
+.notilla-project-sectionTitle {
+  font-size: 14.5px; font-weight: 700; color: var(--project, var(--interactive-accent));
+  padding-bottom: 6px; border-bottom: 1px solid var(--background-modifier-border); margin-bottom: 4px;
+}
+button.notilla-project-showDone { all: unset; cursor: pointer; padding: 6px 2px; font-size: 12.5px; color: var(--text-faint); }
+button.notilla-project-showDone:hover { color: var(--text-muted); }
+.notilla-project-doneList { margin-top: 12px; }
+
+.notilla-task-row { display: flex; align-items: flex-start; gap: 12px; padding: 7px 4px; font-size: 14.5px; line-height: 1.4; border-radius: 6px; cursor: pointer; }
+.notilla-task-row:hover { background: var(--background-modifier-hover); }
+button.notilla-check {
+  all: unset; box-sizing: border-box; cursor: pointer; flex: none; width: 16px; height: 16px; margin-top: 2px;
+  border: 1.5px solid var(--text-faint); border-radius: 4px; display: flex; align-items: center; justify-content: center;
+}
+button.notilla-check:hover { border-color: var(--project, var(--interactive-accent)); }
+button.notilla-check:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+button.notilla-check svg { width: 12px; height: 12px; stroke-width: 3; color: #fff; }
+.notilla-task-row.is-done button.notilla-check { background: var(--project, var(--interactive-accent)); border-color: var(--project, var(--interactive-accent)); }
+.notilla-task-row.is-doing button.notilla-check { border-color: var(--project, var(--interactive-accent)); background: linear-gradient(90deg, var(--project, var(--interactive-accent)) 50%, transparent 50%); }
+.notilla-task-row.is-done .notilla-task-title { color: var(--text-faint); }
+.notilla-task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.notilla-task-meta { font-size: 11.5px; color: var(--text-faint); }
+.notilla-task-flags { display: flex; gap: 8px; flex: none; font-size: 12px; color: var(--text-faint); padding-top: 2px; }
+.notilla-task-when { color: #B8860B; }
+.notilla-task-flags .notilla-task-when, .notilla-task-flags .notilla-task-due { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.notilla-task-flag-icon { display: inline-flex; }
+.notilla-task-flag-icon svg { width: 12px; height: 12px; }
+.notilla-task-when .notilla-task-flag-icon svg { fill: currentColor; }
+.notilla-task-due.is-late { color: var(--text-error); }
+
+.notilla-taskboard { grid-template-columns: repeat(3, minmax(240px, 1fr)); }
+.notilla-taskboard .notilla-lane { gap: 0; padding: 14px 14px 8px; }
+.notilla-lane-title {
+  display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; font-weight: 700; color: var(--project, var(--interactive-accent));
+  padding-bottom: 6px; border-bottom: 1px solid var(--background-modifier-border); margin-bottom: 4px;
+}
+.notilla-lane-n { font-size: 12px; color: var(--text-faint); font-weight: 500; }
+.notilla-lane.is-done .notilla-lane-title { color: #22A06B; }
+.notilla-lane.is-done .notilla-task-row.is-done button.notilla-check { background: #22A06B; border-color: #22A06B; }
+.notilla-taskboard .notilla-task-row { font-size: 14px; }
+.notilla-taskboard .notilla-task-row.is-dragging { opacity: .4; }
+.notilla-taskboard .notilla-lane-empty { margin-top: 8px; }
+
+.is-mobile .notilla-project-bar { padding: 16px 16px 0; }
+.is-mobile .notilla-project-body { padding: 12px 16px calc(48px + var(--notilla-bottom, 0px)); }
+.is-mobile .notilla-project-goalText, .is-mobile .notilla-project-meta { padding-left: 0; }
+.is-mobile .notilla-taskboard { grid-template-columns: repeat(3, 85vw); }
+.is-mobile .notilla-task-row { padding-top: 10px; padding-bottom: 10px; }
+
+/* Aufgaben-Seite mit Leiste wie Things (Entwurf M1–M4) */
+.notilla-tasks-page { padding: 0 !important; display: flex; flex-direction: row; }
+.notilla-tasks-body { flex: 1; min-height: 0; overflow: auto; padding: 36px 48px 48px; }
+.notilla-tasks-col { width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px; }
+.notilla-tasks-head { display: flex; flex-direction: column; gap: 4px; }
+.notilla-tasks-side {
+  width: 232px; flex: none; overflow: auto; padding: 18px 10px; box-sizing: border-box;
+  background: var(--background-secondary); border-right: 1px solid var(--background-modifier-border);
+}
+.notilla-tasks-lists { display: flex; flex-direction: column; gap: 1px; }
+.notilla-tasks-gap { height: 10px; }
+button.notilla-tasks-item {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 6px 10px; border-radius: 7px; font-size: 13.5px; font-weight: 500; color: var(--text-normal);
+}
+button.notilla-tasks-item:hover { background: var(--background-modifier-hover); }
+button.notilla-tasks-item.is-active { background: var(--background-modifier-active-hover); font-weight: 650; }
+button.notilla-tasks-item:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-tasks-icon { display: inline-flex; flex: none; color: var(--text-muted); }
+.notilla-tasks-icon svg { width: 17px; height: 17px; }
+.is-eingang .notilla-tasks-icon { color: #3B82F6; }
+.is-heute .notilla-tasks-icon { color: #F0A020; }
+.is-heute .notilla-tasks-icon svg { fill: currentColor; }
+.is-geplant .notilla-tasks-icon { color: #E5484D; }
+.is-jederzeit .notilla-tasks-icon { color: #14A3A3; }
+.is-logbuch .notilla-tasks-icon { color: #22A06B; }
+.notilla-tasks-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-tasks-n { font-size: 12px; color: var(--text-faint); }
+.notilla-tasks-sideLabel { padding: 20px 10px 4px; }
+.notilla-tasks-title { display: flex; align-items: center; gap: 10px; }
+.notilla-tasks-title .notilla-tasks-icon svg { width: 26px; height: 26px; }
+button.notilla-tasks-toggle { position: absolute; left: -40px; top: 2px; }
+button.notilla-tasks-back { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; color: var(--interactive-accent); font-size: 15px; margin-bottom: 6px; }
+.notilla-day-head { display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--background-modifier-border); margin-bottom: 2px; }
+.notilla-day-title { font-size: 14px; font-weight: 700; color: var(--text-normal); }
+.notilla-tasks-start .notilla-tasks-head { margin-bottom: 14px; }
+.notilla-tasks-start button.notilla-tasks-item { font-size: 17px; padding: 11px 4px; gap: 14px; }
+.notilla-tasks-start .notilla-tasks-icon svg { width: 22px; height: 22px; }
+.notilla-tasks-start .notilla-tasks-n { font-size: 15px; }
+.notilla-tasks-start .notilla-tasks-sideLabel { padding: 24px 4px 4px; }
+button.notilla-chip { all: unset; cursor: pointer; border-radius: 14px; padding: 5px 12px; font-size: 12.5px; background: var(--background-modifier-hover); color: var(--text-muted); }
+button.notilla-chip.is-active { background: var(--text-normal); color: var(--background-primary); }
+button.notilla-chip:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.notilla-open-group { display: flex; flex-direction: column; }
+button.notilla-open-title {
+  all: unset; cursor: pointer; display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; font-weight: 700;
+  color: var(--project, var(--interactive-accent)); padding-bottom: 6px; border-bottom: 1px solid var(--background-modifier-border); margin-bottom: 2px;
+}
+.notilla-task-project { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+.notilla-task-project .notilla-project-dot { width: 7px; height: 7px; }
+button.notilla-star { all: unset; cursor: pointer; display: flex; color: var(--text-faint); opacity: 0; }
+button.notilla-star svg { width: 15px; height: 15px; }
+.notilla-task-row:hover button.notilla-star, button.notilla-star:focus-visible, button.notilla-star.is-visible { opacity: 1; }
+button.notilla-star.is-on { color: #F0A020; }
+button.notilla-star.is-on svg { fill: currentColor; }
+.is-mobile .notilla-tasks-body { padding: 20px 16px calc(48px + var(--notilla-bottom, 0px)); }
+.is-mobile .notilla-task-row, .is-mobile .notilla-project-card { -webkit-touch-callout: none; user-select: none; }
+
+/* ---------- Literatur schmal (iPhone, schmale Fenster) ---------- */
+.notilla-lit.is-narrow .notilla-lit-head { padding-top: 18px; }
+.notilla-lit.is-narrow .notilla-lit-title { font-size: 24px; }
+.notilla-lit.is-narrow .notilla-lit-actions { width: 100%; }
+.notilla-lit.is-narrow .notilla-lit-search { flex: 1 1 auto; min-width: 0; }
+.notilla-lit.is-narrow .notilla-lit-search input { width: 100%; }
+.notilla-lit.is-narrow .notilla-lit-bar-right { margin-left: 0; }
+.notilla-lit.is-narrow .notilla-lit-row { gap: 8px; padding-left: 12px; padding-right: 8px; }
+.notilla-lit.is-narrow .notilla-lit-col.is-title { flex: 1 1 0; min-width: 0; }
+.notilla-lit.is-narrow .notilla-lit-col.is-status { width: auto; max-width: 96px; flex: 0 1 auto; }
+.notilla-lit.is-narrow .notilla-lit-status { overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.notilla-lit.is-narrow .notilla-lit-col.is-zettel { width: 28px; }
+.notilla-lit.is-narrow .notilla-lit-col.is-more { width: 32px; }
+.notilla-lit.is-narrow .notilla-lit-list.is-table .notilla-lit-col:is(.is-creator, .is-progress, .is-rating, .is-runs, .is-platform, .is-keywords, .is-changed, .is-kind) { display: none; }
+/* Werkseite: Kopf untereinander, Status-Knöpfe brechen um */
+.notilla-work.is-narrow .notilla-work-hero-inner { flex-wrap: wrap; gap: 16px; padding: 18px 16px 22px; }
+.notilla-work.is-narrow .notilla-work-mid { flex: 1 1 180px; }
+.notilla-work.is-narrow .notilla-work-title { font-size: 24px; }
+.notilla-work.is-narrow .notilla-work-title-input { min-width: 0; width: 100%; font-size: 20px; }
+.notilla-work.is-narrow .notilla-work-status { display: flex; flex-wrap: wrap; max-width: 100%; }
+.notilla-work.is-narrow .notilla-work-status button { padding: 6px 10px; }
+.notilla-work.is-narrow .notilla-work-progress { max-width: none; }
+.notilla-work.is-narrow .notilla-work-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; }
+.notilla-work.is-narrow .notilla-work-side button { flex: 1 1 auto; }
+.notilla-work.is-narrow .notilla-work-side .notilla-work-more { flex: none; }
+.notilla-work.is-narrow .notilla-work-body { padding: 18px 16px 48px; }
+.notilla-work.is-narrow .notilla-work-place { width: 44px; }
+.is-mobile .notilla-work-status button, .is-mobile .notilla-work-side button { min-height: 40px; }
+
+/* Einstellungen: Ordner im Ordnerbaum */
+.notilla-folder-tree { border-top: 1px solid var(--background-modifier-border); margin-bottom: 18px; }
+.notilla-folder-tree .setting-item.notilla-folder-row { padding: 6px 0 6px calc(var(--notilla-depth, 0) * 22px); border-top: none; border-bottom: 1px solid var(--background-modifier-border); }
+.notilla-folder-row .setting-item-name { display: flex; align-items: center; gap: 6px; }
+.notilla-folder-fold { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; border-radius: 4px; }
+.notilla-folder-fold:hover { background: var(--background-modifier-hover); }
+.notilla-folder-fold svg, .notilla-folder-icon svg { width: 14px; height: 14px; }
+.notilla-folder-icon { display: inline-flex; color: var(--text-muted); }
+.notilla-folder-tag { font-size: var(--font-ui-smaller); color: var(--text-muted); background: var(--background-modifier-hover); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.notilla-folder-row.is-under-hidden { opacity: 0.55; }
+
+/* Werkseite auf dem iPhone: Cover links, Titel und Infos rechts, Status und Knöpfe darunter in voller Breite */
+.notilla-work-meta, .notilla-work-rest { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.notilla-work-rest:empty { display: none; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-hero-inner {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 14px; align-items: start; padding: 16px 16px 20px;
+}
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-hero-inner > .notilla-cover { grid-column: 1; grid-row: 1; zoom: 0.58; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-mid { display: contents; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-meta { grid-column: 2; grid-row: 1; gap: 6px; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-rest { grid-column: 1 / -1; grid-row: 2; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-side { grid-column: 1 / -1; grid-row: 3; width: 100%; flex-direction: row; flex-wrap: wrap; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-title { font-size: 24px; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-crumbs { font-size: 12.5px; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-stars button { font-size: 18px; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-status { display: flex; flex-wrap: nowrap; width: 100%; max-width: none; align-self: stretch; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-status button { flex: 1 1 0; min-width: 0; padding: 8px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-progress { max-width: none; width: 100%; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-progress-line { flex-wrap: wrap; row-gap: 8px; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-side button { flex: 1 1 auto; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-side .notilla-work-more { flex: none; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-body { padding: 18px 16px 120px; }
+
+/* ---------- Inbox (Entwurf Inbox 1) ---------- */
+.notilla-skin-top .notilla-pins button.notilla-pin { position: relative; }
+.notilla-pin-badge {
+  position: absolute; top: 1px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box;
+  border-radius: 999px; background: var(--interactive-accent); color: var(--text-on-accent); font-size: 10px; font-weight: 700;
+  line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.notilla-inbox { padding: 0 !important; }
+.notilla-inbox-body { height: 100%; overflow-y: auto; }
+.notilla-inbox-col { max-width: 860px; margin: 0 auto; padding: 40px 48px 64px; display: flex; flex-direction: column; gap: 20px; }
+.notilla-inbox-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.notilla-inbox-title { margin: 0; font-size: 30px; font-weight: 750; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+.notilla-inbox-title-icon { display: flex; color: var(--interactive-accent); }
+.notilla-inbox-title-icon svg { width: 26px; height: 26px; }
+.notilla-inbox-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+button.notilla-inbox-new { display: flex; align-items: center; gap: 6px; flex: none; }
+button.notilla-inbox-new svg { width: 14px; height: 14px; }
+.notilla-inbox-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+button.notilla-inbox-chip {
+  border: 1px solid var(--background-modifier-border) !important; background: transparent !important; box-shadow: none !important;
+  border-radius: 999px; height: 28px; padding: 0 12px; font-size: 12.5px; font-weight: 600; gap: 6px; color: var(--text-muted);
+}
+button.notilla-inbox-chip.is-active { border-color: var(--interactive-accent) !important; color: var(--interactive-accent); background: hsla(var(--interactive-accent-hsl), 0.08) !important; }
+.notilla-inbox-chip-n { opacity: 0.6; }
+.notilla-inbox-group { display: flex; flex-direction: column; }
+.notilla-inbox-group-name { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); padding: 0 0 6px 10px; }
+.notilla-inbox-row {
+  display: flex; align-items: center; gap: 14px; padding: 10px; border-top: 1px solid var(--background-modifier-border);
+  border-radius: 8px; cursor: pointer;
+}
+.notilla-inbox-row:hover { background: var(--background-modifier-hover); }
+.notilla-inbox-row.is-selected { background: hsla(var(--interactive-accent-hsl), 0.10); }
+.notilla-inbox-row.is-marked { background: hsla(var(--interactive-accent-hsl), 0.16); box-shadow: inset 3px 0 0 var(--interactive-accent); }
+.notilla-inbox-row:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.notilla-inbox-row-icon { display: flex; color: var(--text-faint); flex: none; }
+.notilla-inbox-row-icon svg { width: 18px; height: 18px; }
+.notilla-inbox-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.notilla-inbox-row-title { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notilla-inbox-row-text { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notilla-inbox-row-acts { display: none; gap: 6px; flex: none; }
+.notilla-inbox-row:hover .notilla-inbox-row-acts { display: flex; }
+button.notilla-inbox-act { height: 28px; padding: 0 10px; font-size: 12px; gap: 6px; border-radius: 7px; }
+button.notilla-inbox-act svg { width: 13px; height: 13px; }
+.notilla-inbox-row-clip { display: flex; color: var(--text-faint); flex: none; }
+.notilla-inbox-row-clip svg { width: 14px; height: 14px; }
+.notilla-inbox-row-when { font-size: 12px; color: var(--text-faint); flex: none; width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.notilla-inbox-empty { color: var(--text-muted); padding: 24px 10px; }
+.notilla-inbox-hint { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; border: 1px dashed var(--background-modifier-border); border-radius: 10px; color: var(--text-muted); }
+.notilla-move-recent { font-weight: 600; }
+button.notilla-notice-undo { margin-left: 10px; height: 24px; padding: 0 10px; font-size: 12px; }
+.is-mobile .notilla-inbox-col { padding: 20px 16px 120px; gap: 16px; }
+.is-mobile .notilla-inbox-title { font-size: 26px; }
+.is-mobile .notilla-inbox-row { padding: 12px 8px; -webkit-touch-callout: none; user-select: none; }
+.is-mobile .notilla-inbox-row-when { width: auto; }
+
+/* ---------- Coverlink (Entwurf L1) ---------- */
+.notilla-coverlink .modal-content { display: flex; flex-direction: column; gap: 12px; }
+.notilla-coverlink-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 8px; background: var(--background-modifier-hover); align-self: flex-start; }
+.notilla-coverlink-tabs button { box-shadow: none; background: transparent; padding: 4px 12px; font-size: var(--font-ui-small); }
+.notilla-coverlink-tabs button.is-active { background: var(--background-primary); box-shadow: var(--shadow-s); }
+.notilla-coverlink-input { width: 100%; }
+.notilla-coverlink-status { min-height: 1.2em; font-size: var(--font-ui-small); color: var(--text-muted); }
+.notilla-coverlink-status.is-error { color: var(--text-error); }
+.notilla-coverlink-result:empty { display: none; }
+.notilla-coverlink-result { display: flex; flex-direction: column; gap: 12px; }
+.notilla-coverlink-preview { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.notilla-coverlink-preview img { max-width: 100%; max-height: 260px; border-radius: 8px; box-shadow: var(--shadow-s); object-fit: contain; }
+.notilla-coverlink-caption { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.notilla-coverlink-extra { display: flex; flex-direction: column; gap: 6px; }
+.notilla-coverlink-extra-head { font-size: var(--font-ui-small); font-weight: 600; color: var(--text-muted); }
+.notilla-coverlink-check { display: flex; align-items: center; gap: 8px; font-size: var(--font-ui-small); cursor: pointer; }
+.notilla-coverlink-note { font-size: var(--font-ui-smaller); color: var(--text-faint); }
+
+/* ---------- Neue Aufgabe (Entwurf F1) und Aufgabe geöffnet (F2) ---------- */
+.notilla-tasks-head { position: relative; }
+.notilla-tasks-new { position: absolute; right: 0; top: 4px; display: flex; align-items: center; gap: 6px; }
+.notilla-quick-chip-icon { display: inline-flex; flex: none; }
+.notilla-quick-chip-icon:empty { display: none; }
+.notilla-quick-chip-icon svg { width: 15px; height: 15px; }
+.notilla-date-input { position: fixed; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+.modal.notilla-quick { width: 640px; max-width: calc(100vw - 32px); padding: 0; align-self: flex-start; margin-top: 12vh; }
+/* eigenes × bzw. Abbrechen: Obsidians Schließen-Knopf (alt: modal-close-button, neu: modal-header-button) und leere Kopfzeile weg */
+.modal.notilla-quick :is(.modal-close-button, .modal-header-button, .modal-header),
+.modal.notilla-taskdlg :is(.modal-close-button, .modal-header-button, .modal-header) { display: none; }
+.notilla-quick .modal-content { display: flex; flex-direction: column; }
+.notilla-quick-top { position: relative; padding: 16px 18px 6px; display: flex; flex-direction: column; gap: 6px; }
+.notilla-quick-field { position: relative; }
+.notilla-quick-title, .notilla-quick-mirror {
+  font: inherit; font-size: 17px; font-weight: 600; line-height: 1.5; letter-spacing: normal;
+  padding: 0; margin: 0; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
+}
+.notilla-quick-mirror { position: absolute; inset: 0; color: var(--text-normal); pointer-events: none; overflow: hidden; }
+textarea.notilla-quick-title {
+  position: relative; display: block; width: 100%; resize: none; overflow: hidden; min-height: 0;
+  background: transparent; color: transparent; caret-color: var(--text-normal); box-shadow: none;
+}
+textarea.notilla-quick-title:focus, textarea.notilla-quick-title:hover { box-shadow: none; background: transparent; }
+textarea.notilla-quick-title::placeholder { color: var(--text-faint); }
+.notilla-quick-hit { border-radius: 4px; box-shadow: 0 0 0 1px var(--hit-bg); background: var(--hit-bg); color: var(--hit-fg); }
+.notilla-quick-hit.is-when { --hit-bg: #FFF1CC; --hit-fg: #8A5A00; }
+.notilla-quick-hit.is-due { --hit-bg: #FDE3DE; --hit-fg: #A8321D; }
+.notilla-quick-hit.is-project, .notilla-quick-hit.is-section { --hit-bg: var(--background-modifier-hover); --hit-fg: var(--interactive-accent); }
+.theme-dark .notilla-quick-hit.is-when { --hit-bg: rgba(240, 160, 32, 0.22); --hit-fg: #F5C46B; }
+.theme-dark .notilla-quick-hit.is-due { --hit-bg: rgba(220, 80, 60, 0.22); --hit-fg: #F29A8A; }
+textarea.notilla-quick-desc {
+  width: 100%; resize: none; border: 0; padding: 0; background: transparent; box-shadow: none; font-size: 13.5px; color: var(--text-muted); min-height: 0;
+}
+textarea.notilla-quick-desc:focus, textarea.notilla-quick-desc:hover { box-shadow: none; background: transparent; }
+.notilla-quick-suggest { display: none; position: absolute; left: 14px; right: 14px; top: calc(100% - 10px); z-index: 5;
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border); border-radius: 8px; box-shadow: var(--shadow-s); padding: 4px; }
+.notilla-quick-suggest.is-open { display: block; }
+.notilla-quick-option { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 5px; font-size: 13px; cursor: pointer; }
+.notilla-quick-option.is-selected, .notilla-quick-option:hover { background: var(--background-modifier-hover); }
+.notilla-quick-subs { display: flex; flex-direction: column; gap: 2px; }
+.notilla-quick-sub { display: flex; align-items: center; gap: 8px; }
+.notilla-quick-sub-box { width: 13px; height: 13px; border: 1.5px solid var(--text-faint); border-radius: 50%; flex: none; }
+.notilla-quick-sub input { flex: 1; border: 0; background: transparent; box-shadow: none; padding: 3px 0; font-size: 13.5px; }
+.notilla-quick-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 18px 10px; }
+/* doppelte Klasse: Obsidians eigene Knopf-Regeln sollen den Innenabstand nicht überschreiben */
+.notilla-quick-chips button.notilla-quick-chip { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; font-size: 12.5px; box-shadow: none;
+  border: 1px solid var(--background-modifier-border); background: var(--background-primary); color: var(--text-muted); border-radius: 7px; }
+button.notilla-quick-chip.is-on { color: var(--text-normal); background: var(--background-modifier-hover); }
+button.notilla-quick-chip.is-when.is-on { border-color: #F5D58A; background: #FFF9EC; color: #8A5A00; }
+button.notilla-quick-chip.is-when.is-on svg { fill: #F0A020; stroke: #F0A020; }
+.theme-dark button.notilla-quick-chip.is-when.is-on { background: rgba(240, 160, 32, 0.15); border-color: rgba(240, 160, 32, 0.5); color: #F5C46B; }
+.notilla-quick-hint { padding: 0 18px 10px; font-size: 11.5px; color: var(--text-faint); }
+.notilla-quick-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--background-modifier-border); }
+button.notilla-quick-where { display: flex; align-items: center; gap: 6px; box-shadow: none; background: transparent; font-size: 12.5px; color: var(--text-muted); padding: 0 8px; min-width: 0; }
+button.notilla-quick-where > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notilla-quick-chevron svg { width: 12px; height: 12px; }
+.notilla-quick-actions { display: flex; gap: 8px; flex: none; }
+
+.modal.notilla-taskdlg { width: 880px; max-width: calc(100vw - 32px); height: 540px; max-height: calc(100vh - 64px); padding: 0; }
+.notilla-taskdlg .modal-content { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.notilla-taskdlg-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 8px 14px; border-bottom: 1px solid var(--background-modifier-border); font-size: 12.5px; color: var(--text-muted); }
+.notilla-taskdlg-crumb { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.notilla-taskdlg-tools { display: flex; gap: 2px; }
+.notilla-taskdlg-gone { padding: 24px; color: var(--text-muted); }
+.notilla-taskdlg-body { flex: 1; min-height: 0; display: flex; }
+.notilla-taskdlg-main { flex: 1; min-width: 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+.notilla-taskdlg-head { display: flex; align-items: flex-start; gap: 12px; }
+input.notilla-taskdlg-check { margin: 7px 0 0; width: 17px; height: 17px; flex: none; }
+textarea.notilla-taskdlg-title { flex: 1; resize: none; border: 0; padding: 0; background: transparent; box-shadow: none; font-size: 21px; font-weight: 700; line-height: 1.35; min-height: 0; overflow: hidden; }
+textarea.notilla-taskdlg-desc { resize: none; border: 0; padding: 0 0 0 29px; background: transparent; box-shadow: none; font-size: 14px; line-height: 1.55; color: var(--text-muted); min-height: 0; overflow: hidden; }
+textarea.notilla-taskdlg-title:focus, textarea.notilla-taskdlg-desc:focus, textarea.notilla-taskdlg-title:hover, textarea.notilla-taskdlg-desc:hover { box-shadow: none; background: transparent; }
+.notilla-taskdlg-subs { padding-left: 29px; display: flex; flex-direction: column; }
+.notilla-taskdlg-subhead { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding-bottom: 4px; }
+.notilla-taskdlg-subn { font-weight: 500; color: var(--text-faint); }
+.notilla-taskdlg-sub { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--background-modifier-border); cursor: pointer; }
+.notilla-taskdlg-sub input { margin: 0; }
+.notilla-taskdlg-sub.is-done span { color: var(--text-faint); text-decoration: line-through; }
+button.notilla-taskdlg-add { align-self: flex-start; display: flex; align-items: center; gap: 6px; box-shadow: none; background: transparent; padding: 8px 0; font-size: 13px; color: var(--text-faint); }
+input.notilla-taskdlg-newsub { margin-top: 6px; }
+.notilla-taskdlg-side { flex: 0 0 250px; background: var(--background-secondary); padding: 6px 18px; display: flex; flex-direction: column; overflow-y: auto; }
+.notilla-taskdlg-field { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--background-modifier-border); }
+.notilla-taskdlg-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+button.notilla-taskdlg-pick { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-normal); }
+button.notilla-taskdlg-pick .is-empty { color: var(--text-faint); }
+.notilla-quick-chip-icon.is-when svg { fill: #F0A020; stroke: #F0A020; }
+.notilla-taskdlg-seg { display: inline-flex; background: var(--background-modifier-hover); border-radius: 7px; padding: 2px; }
+.notilla-taskdlg-seg button { box-shadow: none; background: transparent; border-radius: 5px; padding: 4px 8px; height: auto; font-size: 12px; color: var(--text-muted); }
+.notilla-taskdlg-seg button.is-active { background: var(--background-primary); color: var(--text-normal); font-weight: 600; box-shadow: var(--shadow-s); }
+button.notilla-taskdlg-source { all: unset; cursor: pointer; padding: 12px 0; font-size: 12px; color: var(--text-faint); }
+button.notilla-taskdlg-source:hover { color: var(--text-muted); text-decoration: underline; }
+
+/* iPhone: beide Fenster als Vollbild, F2 einspaltig */
+.modal.notilla-quick.is-full, .modal.notilla-taskdlg.is-full {
+  width: 100vw; max-width: 100vw; height: 100%; max-height: 100%; margin: 0; border-radius: 0; align-self: stretch;
+  padding-top: env(safe-area-inset-top);
+}
+.notilla-quick.is-full .modal-content { height: 100%; }
+.notilla-quick.is-full .notilla-quick-top { flex: 1; overflow-y: auto; }
+.notilla-quick.is-full .notilla-quick-foot { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.notilla-taskdlg.is-full .notilla-taskdlg-body { flex-direction: column; overflow-y: auto; }
+.notilla-taskdlg.is-full .notilla-taskdlg-main { overflow: visible; flex: none; padding: 18px 18px 8px; }
+.notilla-taskdlg.is-full .notilla-taskdlg-side { flex: none; overflow: visible; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.is-mobile button.notilla-tasks-toggle { position: static; align-self: flex-start; margin: 0 0 6px -6px; }
+
+/* Aufgabenzeilen per Tastatur (Prüfung 10.12.) */
+.notilla-task-row:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; border-radius: var(--radius-s); }

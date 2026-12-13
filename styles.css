@@ -1681,7 +1681,7 @@ button.notilla-star.is-on svg { fill: currentColor; }
 :is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-rest { grid-column: 1 / -1; grid-row: 2; }
 :is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-side { grid-column: 1 / -1; grid-row: 3; width: 100%; flex-direction: row; flex-wrap: wrap; }
 :is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-title { font-size: 24px; }
-:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-crumbs { font-size: 12.5px; }
+:is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-crumbs { font-size: 13px; }
 :is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-stars button { font-size: 18px; }
 :is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-status { display: flex; flex-wrap: nowrap; width: 100%; max-width: none; align-self: stretch; }
 :is(.notilla-work.is-narrow, .is-phone .notilla-work) .notilla-work-status button { flex: 1 1 0; min-width: 0; padding: 8px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
@@ -1872,3 +1872,220 @@ button.notilla-taskdlg-source:hover { color: var(--text-muted); text-decoration:
 
 /* Aufgabenzeilen per Tastatur (Prüfung 10.12.) */
 .notilla-task-row:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; border-radius: var(--radius-s); }
+
+/* ---------- iPhone-Durchgang (Oscar, 13.12.): Abstände beim Scrollen, Schrift, Tippflächen ---------- */
+/* Oben: Obsidian schiebt eigene Seiten unter der schwebenden Kopfzeile um ihre Höhe nach unten (leere Leiste beim Scrollen).
+   Wie bei Notizen läuft der Inhalt jetzt unter der Kopfzeile durch und blendet dort aus. */
+/* Obsidians Wert merken (am body), nur in Notilla-Seiten des Hauptbereichs nutzen; sonst (Bases-Regal, Seitenleiste) bleibt es bei 0 */
+body.is-phone { --notilla-obs-top: var(--view-top-spacing, 0px); }
+.is-phone .mod-root .workspace-leaf-content[data-type^="notilla-"] { --view-top-spacing: 0px; --notilla-top: var(--notilla-obs-top, 0px); }
+.is-phone:is(.is-floating-nav, .auto-full-screen) .mod-root .workspace-leaf-content[data-type^="notilla-"] > .view-content { mask-image: var(--view-top-fade-mask); }
+.is-phone .notilla-overview .notilla-band-inner { padding-top: calc(var(--notilla-top, 0px) + 16px); }
+.is-phone .notilla-overview .notilla-searchbar { top: var(--notilla-top, 0px); }
+.is-phone .notilla-page .notilla-page-band { padding-top: calc(var(--notilla-top, 0px) + 12px); }
+.is-phone .notilla-lit .notilla-lit-head { padding-top: calc(var(--notilla-top, 0px) + 12px); }
+.is-phone .notilla-work .notilla-work-hero-inner { padding-top: calc(var(--notilla-top, 0px) + 12px); }
+.is-phone .notilla-inbox .notilla-inbox-col { padding-top: calc(var(--notilla-top, 0px) + 12px); }
+/* Seitenfeld der Anhänge liegt über der ganzen Seite: beginnt unter der Kopfzeile */
+.is-phone .notilla-attach .notilla-attach-inspector { top: var(--notilla-top, 0px); }
+.is-phone .notilla-attach .notilla-attach-head { padding-top: calc(var(--notilla-top, 0px) + 12px); }
+.is-phone .notilla-projects .notilla-projects-head { padding-top: calc(var(--notilla-top, 0px) + 12px); padding-bottom: 12px; }
+.is-phone .notilla-project .notilla-project-bar { padding-top: calc(var(--notilla-top, 0px) + 8px); }
+.is-phone .notilla-tasks-page .notilla-tasks-body { padding-top: calc(var(--notilla-top, 0px) + 12px); }
+
+/* Unten: Ende jeder Seite knapp über Obsidians schwebender Leiste, ohne feste 120 px */
+.is-phone .notilla-overview .notilla-overview-body,
+.is-phone .notilla-page .notilla-page-body,
+.is-phone .notilla-lit-body,
+.is-phone .notilla-work .notilla-work-body,
+.is-phone .notilla-inbox-col,
+.is-phone .notilla-projects-body,
+.is-phone .notilla-project-body,
+.is-phone .notilla-tasks-body,
+.is-phone .notilla-attach-body { padding-bottom: calc(var(--notilla-bottom, 0px) + 24px); }
+
+/* Abstände zwischen Abschnitten auf dem Handy enger */
+.is-phone .notilla-group + .notilla-group { margin-top: 28px; }
+.is-phone .notilla-group-head { margin-bottom: 14px; }
+.is-phone .notilla-tiles { gap: 12px; }
+.is-phone button.notilla-tile { min-height: 0; }
+.is-phone .notilla-related { margin-top: 28px; }
+.is-phone .notilla-lit-shelf { margin-top: 18px; }
+.is-phone .notilla-work-section { margin-bottom: 22px; }
+.is-phone .notilla-tasks-col { gap: 22px; }
+.is-phone .notilla-project-head { margin-bottom: 20px; }
+.is-phone .notilla-inbox-col { gap: 14px; }
+
+/* Stichwortseiten */
+.is-phone button.notilla-search-create { height: 40px; }
+.is-phone button.notilla-back { min-height: 44px; font-size: var(--font-ui-medium); }
+.is-phone button.notilla-chip { height: 38px; min-height: 38px; padding: 0 14px; font-size: var(--font-ui-small); box-sizing: border-box; display: inline-flex; align-items: center; }
+.is-phone button.notilla-tab { padding: 12px 14px; }
+.is-phone .notilla-page-search input[type='search'] { height: 44px; font-size: 16px; }
+.is-phone button.notilla-pill { padding: 6px 12px; font-size: var(--font-ui-small); }
+.is-phone .notilla-pill-arrow svg { width: 14px; height: 14px; }
+.is-phone .notilla-foot { font-size: var(--font-ui-small); }
+
+/* Untere Leiste und Werkzeug-Fenster */
+.is-phone .notilla-bar-row1 { min-height: 52px; }
+.is-phone .notilla-bpill { height: 36px; padding: 0 14px; font-size: var(--font-ui-small); }
+.is-phone button.notilla-bpill-x { width: 28px; height: 28px; margin-right: -10px; }
+.is-phone button.notilla-krow-more { height: 36px; padding: 0 10px; }
+.is-phone .notilla-krow-field input[type='text'] { height: 40px; font-size: 16px; }
+.is-phone .notilla-suggest { min-width: 0; max-width: calc(100vw - 24px); }
+.is-phone .notilla-suggest-item { padding: 12px 12px; font-size: var(--font-ui-medium); }
+.is-phone .notilla-bar-row2 { min-height: 48px; }
+.is-phone button.notilla-tab-btn { height: 40px; padding: 0 12px; }
+.is-phone .notilla-tab-icon svg { width: 20px; height: 20px; }
+.is-phone .notilla-drawer-grip { padding: 10px 0 8px; }
+.is-phone button.notilla-toc-item { padding: 11px 8px; }
+.is-phone .notilla-task { padding: 10px 0; }
+.is-phone button.notilla-task-box { padding: 4px; margin: -4px; }
+.is-phone button.notilla-task-box svg { width: 22px; height: 22px; }
+.is-phone .notilla-task-due, .is-phone .notilla-conn-folder { font-size: var(--font-ui-small); }
+.is-phone .notilla-conn-preview { font-size: var(--font-ui-small); }
+
+/* Suche */
+.is-phone .notilla-pal-chips { gap: 6px; padding: 8px 12px; }
+.is-phone button.notilla-pal-chip { height: 38px; padding: 0 12px; font-size: 15px; }
+.is-phone button.notilla-pal-chip svg { width: 16px; height: 16px; }
+.is-phone .notilla-pal-count { font-size: 13px; }
+.is-phone .notilla-pal-head { font-size: 13px; padding-top: 16px; }
+.is-phone .notilla-pal-hint { font-size: 14px; }
+.is-phone .notilla-pal-row { padding: 11px 12px; }
+.is-phone .notilla-pal-title { font-size: 16px; }
+.is-phone .notilla-pal-detail { font-size: 13px; }
+.is-phone .notilla-pal-excerpt { font-size: 14px; }
+.is-phone button.notilla-pal-x { width: 40px; height: 40px; margin-right: -8px; }
+.is-phone button.notilla-pal-x svg { width: 16px; height: 16px; }
+.is-phone .notilla-pal-status { font-size: 13px; }
+.is-phone .notilla-pal-list { height: min(560px, 62vh); }
+
+/* Literatur */
+.is-phone .notilla-lit-back { min-height: 44px; font-size: 16px; }
+.is-phone .notilla-lit-count { font-size: 14px; }
+.is-phone .notilla-lit-search input { height: 44px; font-size: 16px; }
+.is-phone .notilla-lit-drop { min-height: 40px; padding: 4px 8px; font-size: 14px; }
+.is-phone .notilla-lit-switch button { padding: 8px 14px; font-size: 14px; }
+.is-phone .notilla-lit-shelf-count { font-size: 14px; }
+.is-phone .notilla-lit-more { min-height: 40px; font-size: 14px; }
+.is-phone .notilla-shelf-title { font-size: 14px; }
+.is-phone .notilla-shelf-status { font-size: 13px; }
+.is-phone .notilla-lit-row { min-height: 60px; }
+.is-phone .notilla-lit-col { font-size: 15px; }
+.is-phone .notilla-lit-by { font-size: 13px; }
+.is-phone .notilla-lit-group { font-size: 14px; }
+.is-phone .notilla-lit-row.is-head { font-size: 13px; }
+.is-phone .notilla-lit.is-narrow .notilla-lit-status { font-size: 14px; }
+.is-phone .notilla-lit-pill { font-size: 13px; padding: 3px 10px; }
+.is-phone .notilla-cover-text { font-size: 13px; }
+.is-phone .notilla-cover-rating { font-size: 13px; }
+.is-phone .notilla-work-chip { padding: 6px 12px; font-size: 14px; }
+.is-phone .notilla-work-subtitle { font-size: 16px; }
+.is-phone .notilla-work-by, .is-phone .notilla-work-runs { font-size: 15px; }
+.is-phone .notilla-work .notilla-work-status button { font-size: 14px; padding: 10px 4px; }
+.is-phone .notilla-work-progress-text { font-size: 15px; }
+.is-phone .notilla-work-step { min-height: 36px; padding: 4px 14px; font-size: 15px; }
+.is-phone .notilla-work-section-count, .is-phone .notilla-work-faint { font-size: 14px; }
+.is-phone .notilla-work-section-head .notilla-work-link { min-height: 40px; font-size: 15px; }
+.is-phone .notilla-work-quick input { height: 44px; font-size: 16px; }
+.is-phone .notilla-work-place { font-size: 14px; }
+.is-phone .notilla-work-subhead { font-size: 13px; }
+.is-phone .notilla-work-quote-foot { font-size: 14px; }
+.is-phone .notilla-work-label { font-size: 14px; }
+.is-phone .notilla-work-value { font-size: 15px; }
+.is-phone .notilla-work-value input { font-size: 16px; }
+.is-phone .notilla-work-hint { font-size: 14px; }
+.is-phone .notilla-work-way li { padding: 10px 12px; font-size: 15px; }
+.is-phone .notilla-work-way-n { width: 24px; height: 24px; font-size: 13px; }
+.is-phone .notilla-work-kw button { padding: 4px 6px; font-size: 14px; }
+.is-phone .notilla-work-kw-add input { height: 44px; font-size: 16px; }
+.is-phone .notilla-work-kw-option { padding: 11px 10px; font-size: 16px; }
+.is-phone .notilla-add-hint { font-size: 14px; }
+
+/* Anhänge und Canvas */
+.is-phone .notilla-attach-count { font-size: 14px; }
+.is-phone .notilla-attach-search input { height: 44px; font-size: 16px; }
+.is-phone .notilla-attach-table { font-size: var(--font-ui-medium); }
+.is-phone button.notilla-attach-sort, .is-phone .notilla-canvas-th { padding: 10px; font-size: var(--font-ui-small); }
+.is-phone .notilla-insp-head { height: 52px; }
+.is-phone .notilla-insp-title { font-size: var(--font-ui-medium); }
+.is-phone .notilla-insp-actions { height: auto; padding: 8px 10px; flex-wrap: wrap; }
+.is-phone button.notilla-insp-btn { min-height: 40px; padding: 6px 12px; font-size: var(--font-ui-small); }
+.is-phone .notilla-insp-section-head { padding: 12px 10px; font-size: var(--font-ui-medium); }
+.is-phone .notilla-insp-section-body { font-size: var(--font-ui-medium); }
+.is-phone input.notilla-insp-name { height: 40px; font-size: 16px; }
+.is-phone button.notilla-insp-note { padding: 10px 4px; font-size: var(--font-ui-medium); }
+
+/* Projekte, Aufgaben */
+.is-phone .notilla-projects-count { font-size: 14px; }
+.is-phone .notilla-seg button { padding: 8px 14px; font-size: 14px; }
+.is-phone .notilla-projects-label { font-size: 13px; }
+.is-phone button.notilla-projects-label.is-toggle { padding: 10px 4px; font-size: 13px; }
+.is-phone .notilla-project-name { font-size: 16px; }
+.is-phone .notilla-project-goal { font-size: 14px; }
+.is-phone .notilla-project-progress { font-size: 14px; }
+.is-phone .notilla-lane-head { font-size: 15px; }
+.is-phone .notilla-lane-count { font-size: 13px; }
+.is-phone .notilla-lane-empty { font-size: 14px; }
+.is-phone .notilla-project-card .notilla-project-name { font-size: 16px; }
+.is-phone .notilla-project-card .notilla-project-goal { font-size: 14px; }
+.is-phone button.notilla-project-back { min-height: 44px; font-size: 16px; }
+.is-phone button.notilla-project-back svg { width: 16px; height: 16px; }
+.is-phone .notilla-project-title { font-size: 26px; }
+.is-phone .notilla-project-goalText { font-size: 16px; }
+.is-phone .notilla-project-meta { gap: 8px 16px; font-size: 14px; }
+.is-phone .notilla-project-meta button.notilla-project-metaBtn { padding: 6px 8px; margin: -6px -8px; }
+.is-phone .notilla-project-sectionTitle, .is-phone .notilla-lane-title, .is-phone button.notilla-open-title { font-size: 16px; }
+.is-phone button.notilla-project-showDone { padding: 12px 2px; font-size: 14px; }
+.is-phone .notilla-task-row { gap: 14px; font-size: 16px; }
+.is-phone .notilla-taskboard .notilla-task-row { font-size: 16px; }
+.is-phone button.notilla-check { width: 22px; height: 22px; margin-top: 0; border-radius: 6px; }
+.is-phone button.notilla-check svg { width: 15px; height: 15px; }
+.is-phone .notilla-task-meta { font-size: 13px; }
+.is-phone .notilla-task-flags { font-size: 13px; }
+.is-phone .notilla-task-flag-icon svg { width: 14px; height: 14px; }
+.is-phone button.notilla-star { padding: 6px; margin: -6px; }
+.is-phone button.notilla-star svg { width: 20px; height: 20px; }
+.is-phone .notilla-lane-n, .is-phone .notilla-tasks-n { font-size: 14px; }
+.is-phone button.notilla-tasks-back { min-height: 44px; font-size: 17px; }
+.is-phone .notilla-day-title { font-size: 16px; }
+
+/* Inbox */
+.is-phone button.notilla-inbox-chip { height: 38px; padding: 0 14px; font-size: 14px; }
+.is-phone .notilla-inbox-sub { font-size: 14px; }
+.is-phone .notilla-inbox-group-name { font-size: 13px; }
+.is-phone .notilla-inbox-row-title { font-size: 16px; }
+.is-phone .notilla-inbox-row-text { font-size: 14px; }
+.is-phone .notilla-inbox-row-when { font-size: 13px; }
+.is-phone button.notilla-inbox-act { height: 36px; font-size: 14px; }
+.is-phone button.notilla-notice-undo { height: 36px; padding: 0 14px; font-size: 14px; }
+
+/* Neue Aufgabe, Aufgabe geöffnet */
+.is-phone .notilla-quick-chips button.notilla-quick-chip { height: 38px; padding: 0 12px; font-size: 15px; }
+.is-phone textarea.notilla-quick-desc, .is-phone .notilla-quick-sub input { font-size: 16px; }
+.is-phone .notilla-quick-sub-box { width: 16px; height: 16px; }
+.is-phone .notilla-quick-option { padding: 11px 10px; font-size: 16px; }
+.is-phone .notilla-quick-hint { font-size: 13px; }
+.is-phone button.notilla-quick-where { min-height: 40px; font-size: 15px; }
+.is-phone .notilla-quick-chevron svg { width: 14px; height: 14px; }
+.is-phone .notilla-taskdlg-bar { font-size: 14px; }
+.is-phone input.notilla-taskdlg-check { width: 22px; height: 22px; margin-top: 5px; }
+.is-phone textarea.notilla-taskdlg-desc { font-size: 16px; padding-left: 34px; }
+.is-phone .notilla-taskdlg-subs { padding-left: 34px; }
+.is-phone .notilla-taskdlg-subhead { font-size: 15px; }
+.is-phone .notilla-taskdlg-sub { padding: 11px 0; font-size: 16px; }
+.is-phone button.notilla-taskdlg-add { min-height: 44px; font-size: 15px; }
+.is-phone input.notilla-taskdlg-newsub { font-size: 16px; }
+.is-phone .notilla-taskdlg-label { font-size: 13px; }
+.is-phone button.notilla-taskdlg-pick { min-height: 36px; font-size: 16px; }
+.is-phone .notilla-taskdlg-seg button { padding: 8px 12px; font-size: 14px; }
+.is-phone button.notilla-taskdlg-source { padding: 14px 0; font-size: 14px; }
+
+/* Kleine Fenster und Einstellungen */
+.is-phone .notilla-coverlink-tabs button { padding: 8px 14px; }
+.is-phone button.notilla-icon-swatch { width: 32px; height: 32px; }
+.is-phone button.notilla-newproject-dot { width: 32px; height: 32px; }
+.is-phone .notilla-newproject-colors { gap: 14px; flex-wrap: wrap; }
+.is-phone .notilla-folder-fold { width: 32px; height: 32px; }
+.is-phone .notilla-customize-row { padding: 10px 8px; }
